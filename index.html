@@ -101,13 +101,12 @@ button{font:inherit;cursor:pointer}
 .mainnav button:active{background:linear-gradient(180deg,#E3B954,#C49A2E)}
 .mainnav button[aria-pressed="true"]{color:#FFE9A8;background:linear-gradient(180deg,#2F56C4,#17357F 55%,#12275E);border-color:var(--gold);font-weight:700;box-shadow:0 0 0 2px rgba(217,172,69,.75),0 4px 14px rgba(43,80,200,.55),inset 0 1px 0 rgba(255,255,255,.3)}
 .mainnav button[aria-pressed="true"]::before,.mainnav button[aria-pressed="true"]::after{border-left-color:rgba(246,214,124,.9)}
-.topbar-right{margin-left:auto;display:flex;align-items:center;gap:12px}
-.mylist-count{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:var(--cream);border:1px solid var(--gold-deep);border-radius:999px;padding:7px 13px;background:var(--doom)}
-.mylist-count b{color:var(--gold-bright);font-size:15px}
 .searchbox{display:flex;align-items:center;gap:8px;background:#060D2B;border:1px solid var(--line);border-radius:999px;padding:7px 14px;min-width:210px}
 .searchbox svg{flex:none}
 .searchbox input{background:none;border:0;outline:none;color:#fff;width:100%;font-size:15.5px}
 .searchbox input::placeholder{color:var(--dim)}
+.search-bottom-in{display:flex;justify-content:center;padding:4px 0}
+.search-bottom .searchbox{width:min(560px,100%)}
 
 .theater-banner{position:relative;background:#01030D;line-height:0;border-bottom:3px solid #C9A227;container-type:inline-size}
 .theater-banner img{width:100%;height:auto;display:block}
@@ -141,8 +140,8 @@ button{font:inherit;cursor:pointer}
 .wordmark .screen{color:#F6D67C!important;text-shadow:1px 0 0 #000,-1px 0 0 #000,0 1px 0 #000,0 -1px 0 #000,2px 2px 0 #000,4px 4px 0 #8A6D1F,7px 7px 0 #122A8A!important}
 .wordmark .dotcom{font-size:.42em;color:#C7D2E8;letter-spacing:.08em}
 .wordmark-text::after{background:linear-gradient(90deg,#C9D1DE 0 58%,#2B50C8 58% 100%)!important}
-.trailer-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:#0B1B4D!important;background:linear-gradient(180deg,#F4F7FC,#C9D1DE 55%,#93A5C4);border-color:#7183A6!important;font-weight:700}
-a.mini-btn.trailer-btn{color:#0B1B4D!important}
+.trailer-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:#FFE9A8!important;background:linear-gradient(180deg,#1B7A52,#0E5236 55%,#073324)!important;border-color:var(--gold)!important;font-weight:700}
+a.mini-btn.trailer-btn{color:#FFE9A8!important;background:linear-gradient(180deg,#1B7A52,#0E5236 55%,#073324)!important;border-color:var(--gold)!important}
 .trailer-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .trailer-card{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 28px rgba(0,0,0,.5)}
 .trailer-card .t-poster{aspect-ratio:2/3;position:relative;overflow:hidden;background:#060D2B;border:0;padding:0;width:100%;cursor:pointer}
@@ -248,8 +247,6 @@ section.row{padding:44px 0 10px}
 .card-foot{display:flex;gap:8px;margin-top:6px}
 .mini-btn{flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere;border-radius:4px;padding:9px 8px;font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.09em;font-size:12.5px;font-weight:700;border:1px solid var(--line);background:#12224A;color:var(--cream)}
 .mini-btn:hover{border-color:var(--gold)}
-.mini-btn.add{background:none;color:var(--muted)}
-.mini-btn.add[aria-pressed="true"]{background:#14684A;border-color:#14684A;color:#fff}
 .score{font-family:"Oswald",sans-serif;font-size:12px;letter-spacing:.08em;color:var(--dim)}
 .score b{color:var(--gold-bright);font-size:14px}
 
@@ -414,7 +411,6 @@ dialog{position:relative}
   .topbar-in{gap:10px;padding:10px 14px}
   .mainnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;width:100%;flex:1 1 100%;max-width:none}
   .mainnav button{width:100%;padding:7px 8px;font-size:12px;letter-spacing:.04em;min-height:54px}
-  .topbar-right{margin-left:0;width:100%}
   .searchbox{flex:1}
   .calendar thead{display:none}
   .calendar td{display:block;border-top:0;padding:6px 16px}
@@ -598,13 +594,6 @@ dialog{max-height:calc(100dvh - 24px);overflow-y:auto}
       <button type="button" data-nav="freestream" aria-pressed="false"><span>Stream</span><span>Free</span></button>
 <button type="button" data-nav="shop" aria-pressed="false"><span>Shop</span><span>Discs</span></button>
     </nav>
-    <div class="topbar-right">
-      <span class="mylist-count" id="mylistCount">My List · <b>0</b></span>
-      <label class="searchbox">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="#C9D1DE" stroke-width="2"/><path d="M20 20l-3.8-3.8" stroke="#C9D1DE" stroke-width="2" stroke-linecap="round"/></svg>
-        <input id="searchInput" type="search" placeholder="Search movies…" aria-label="Search movies" />
-      </label>
-    </div>
   </div>
 </header>
 
@@ -629,7 +618,6 @@ dialog{max-height:calc(100dvh - 24px);overflow-y:auto}
     <div class="hero-actions">
       <button class="btn btn-gold" type="button" data-open="avengers-doomsday">▶ &nbsp;Details</button>
       <a class="btn btn-gold trailer-btn" href="https://www.youtube.com/watch?v=Wb8Tq_HD4E8" target="_blank" rel="noopener noreferrer">▶ &nbsp;Watch Trailer</a>
-      <button class="btn btn-ghost" type="button" data-add="avengers-doomsday">+ My List</button>
       <button class="btn btn-ghost" type="button" data-nav="all" data-scrollto="doomsday-originals">Our Doomsday Originals ↓</button>
     </div>
     <div class="countdown" aria-label="Countdown to December 18, 2026">
@@ -679,54 +667,84 @@ dialog{max-height:calc(100dvh - 24px);overflow-y:auto}
   </section>
 </div>
 
+<!-- ============ ORIGINAL REVIEWS ============ -->
+<div class="wrap">
+  <section class="row" id="original-reviews" data-homeblock style="padding-top:30px">
+    <div class="row-head">
+      <h2>Original <em>Reviews</em></h2>
+      <p>Blockbuster Zone&rsquo;s own reviews &mdash; written here, not copied from anywhere else.</p>
+      <span class="row-tag">By Sean O&rsquo;Friel</span>
+    </div>
+    <div class="orig-grid">
+      <article class="orig-card">
+        <span class="orig-kicker">Original Review &middot; Disney+</span>
+        <h3>Vision Quest &mdash; 4/5</h3>
+        <p class="orig-byline">Blockbuster Zone Original Review &middot; By Sean O&rsquo;Friel</p>
+        <p><em>Vision Quest</em> is the final chapter of the <em>WandaVision</em> trilogy, and it’s really a show about identity: what makes someone who they are — their memories, their feelings, or something deeper?</p>
+        <p>It picks up with the Vision S.W.O.R.D. rebuilt after <em>Avengers: Infinity War</em> — the white, colourless body. In the <em>WandaVision</em> finale, Wanda’s Hex Vision gave him back all of the original Vision’s memories, but not the feelings that went with them. So this isn’t just “White Vision” as a separate character. He’s the same body, carrying memories of a life he never actually lived, trying to work out if that makes him the real Vision at all.</p>
+        <p>He’s been hiding out in Edinburgh, working in a pub he and Wanda used to visit, and retreating into his Mindspace — a version of his own head where the AIs inside him live as people. J.A.R.V.I.S., F.R.I.D.A.Y., E.D.I.T.H., D.U.M.-E. and U. are all there trying to help him understand humanity, while Ultron — played brilliantly again by James Spader — is locked away upstairs, painting and needling him.</p>
+        <p>That Ultron relationship is the best thing in the show. He’s not just the villain from <em>Age of Ultron</em> anymore. He’s part father figure, part therapist, part psychopath, constantly pushing Vision to face what he’s been burying.</p>
+        <p>Then the bounty hunter Paladin, played by Todd Stashwick, is sent to bring Vision in, and Vision ends up on the run with Thomas Shepherd — a young man who turns out to be Tommy Maximoff, reincarnated. Tommy nearly drowned as a kid, and Tommy’s spirit found its way into Thomas’s body. Vision keeps denying he’s his son, because accepting him would mean risking losing someone again.</p>
+        <p>The show also goes deeper into where Vision actually comes from than any Marvel project before it. We learn about J.I.M., the original 1939 synthetic man built by Dr. Phineas Horton, and how J.A.R.V.I.S. and Vision himself trace back to that same line. T’Nia Miller is great as Jocasta, and the mystery of who hired Paladin — the Client — builds well across the season.</p>
+        <p>The turning point comes in episode 7, “Immolation.” Vision dives deep into his own code to save Lisa, confronts the original Vision, meets J.I.M., and finally stops running from his grief over Wanda. He accepts Tommy as his son and says it plainly: “I am the Vision. I have always been the Vision.” That’s when the colour comes back — red, green and gold again. As Paul Bettany put it, all those versions of Vision have coalesced into one.</p>
+        <p>The finale, “Forever,” ties it together: the Client is revealed as Virgil Horton, Ultron gets a physical body, Billy Maximoff returns to help Tommy save Vision, and the family finally reunites. The post-credits scene, with Wanda waking at Mount Wundagore, is the big tease for what’s next.</p>
+        <p>It’s not perfect — the middle episodes bounce between the Mindspace and the real world a bit too much, Billy’s return feels rushed, and some of the bounty-hunter plot is just there to keep things moving. But the central question lands, Bettany and Spader are excellent together, and it finally gives Vision a proper ending — and a new beginning — after five years of waiting since <em>WandaVision</em>.</p>
+        <p>If you watched <em>WandaVision</em> and <em>Agatha All Along</em>, this is essential. It’s quieter and stranger than most Marvel shows, and that’s exactly why it works.</p>
+        <p><strong>Rating: 4 out of 5</strong></p>
+        <p>— By Sean O’Friel, Blockbuster Zone</p>
+      </article>
+    </div>
+  </section>
+</div>
+
 <!-- ============ LATEST MOVIE NEWS ============ -->
 <div class="wrap">
   <section class="row" id="latest-movie-news" data-section="news" data-homeblock style="padding-top:30px">
     <div class="row-head">
       <h2>Latest <em>Movie News</em></h2>
       <p>The biggest movie stories right now &mdash; box office, trailers, and what&rsquo;s opening next. Tap any headline to read the full story on the original publisher&rsquo;s site.</p>
-      <span class="row-tag">Updated Nov 30, 2026</span>
+      <span class="row-tag">Updated Dec 1, 2026</span>
     </div>
     <div class="news-list">
       <article class="news-item">
-        <span class="news-meta">Nov 30, 2026 &middot; Comic Basics</span>
-        <h3><a href="https://www.comicbasics.com/avengers-doomsday-is-dropping-2-rounds-of-new-footage-this-week-including-a-bonus-scene/" target="_blank" rel="noopener noreferrer">Doomsday Drops Two Rounds of New Footage This Week &mdash; Tonight on ABC, Then Friday With Spider-Man</a></h3>
-        <p>New <em>Doomsday</em> footage arrives twice this week: a special sneak peek tonight during ABC&rsquo;s <em>The Wonderful World of Disney: Holiday Spectacular</em> (8&ndash;10 p.m. ET), followed on Friday by a new scene attached to the re-release of <em>Spider-Man: Brand New Day</em>. Disney hasn&rsquo;t said what the sneak peek contains, and Kathryn Newton hosts the Avengers Campus segment where it debuts. In theaters Dec 18.</p>
+        <span class="news-meta">Dec 1, 2026 &middot; The Klieg Post</span>
+        <h3><a href="https://www.facebook.com/kliegpost/posts/pfbid02WwEAce51LBjAezkUxHnrP1Laak552LEFWCsne1ECq5BmrwfWoaREwghe5bfmAppil" target="_blank" rel="noopener noreferrer">Doomsday Sneak Peek Leaves Fans Asking Where the New Footage Was</a></h3>
+        <p>The promised <em>Doomsday</em> sneak peek aired during ABC&rsquo;s <em>Holiday Spectacular</em> &mdash; and fans were left asking where the new footage was. The segment was mostly Kathryn Newton touring Avengers Campus &mdash; meeting H.E.R.B.I.E., Ant-Man and the Thing &mdash; before Doctor Doom appeared to announce he is coming to the park, followed by a trailer montage. Fans online noted the only movie footage was the previously released &ldquo;3 Teams&rdquo; TV spot. The special streams from 3 a.m. ET today on Disney+, Hulu and YouTube.</p>
       </article>
       <article class="news-item">
         <span class="news-meta">Nov 30, 2026 &middot; Collider</span>
-        <h3><a href="https://collider.com/avengers-doomsday-final-trailer-steve-rogers-focus/" target="_blank" rel="noopener noreferrer">Doomsday&rsquo;s Final Trailer Finally Reveals Who the Real Star Is</a></h3>
-        <p>Despite the heavy focus on Doctor Doom, the final trailer&rsquo;s real protagonist is Steve Rogers, Collider argues &mdash; Chris Evans&rsquo;s Steve rejoins his fellow heroes after a lifetime with Peggy Carter, and his choices in <em>Endgame</em> may have set the incursions in motion. The trailer opens on Steve and Peggy keeping a secret from their own son, then the Fantastic Four land on the lawn. Opens Dec 18.</p>
+        <h3><a href="https://collider.com/avengers-doomsday-essential-viewing-sci-fi-disney-plus-series-visionquest/" target="_blank" rel="noopener noreferrer">Doomsday Just Made This 10/10 Disney+ Sci-Fi Essential Viewing</a></h3>
+        <p>Marvel&rsquo;s <em>Doomsday</em> watchlist left one series off &mdash; and Collider argues <em>VisionQuest</em> is the perfect companion piece. The Disney+ finale drew 3.7 million views in its first day, the biggest Marvel finale audience in more than three years, and the show&rsquo;s story of Vision piecing together his identity &mdash; plus its post-credits Wanda tease &mdash; feeds directly into <em>Doomsday</em>. Read our own <em>Vision Quest</em> review &mdash; 4/5 &mdash; in Original Reviews above.</p>
       </article>
       <article class="news-item">
-        <span class="news-meta">Nov 29, 2026 &middot; 9to5Marvel</span>
-        <h3><a href="https://www.9to5marvel.com/avengers-doomsday-countdown-every-date-before-release/" target="_blank" rel="noopener noreferrer">Doomsday Countdown: Every Date Left Before Dec 18</a></h3>
-        <p>A date-by-date countdown checked against Marvel, Disney and press pages lists what&rsquo;s left before <em>Doomsday</em> opens Dec 18: tonight&rsquo;s ABC sneak peek, the reported global tour stops from Dec 3&ndash;16, Doctor Doom&rsquo;s Disneyland debut Dec 11, the reported Los Angeles premiere Dec 14 and reviews Dec 15. The special streams on Disney+ and Hulu from tomorrow.</p>
+        <span class="news-meta">Nov 30, 2026 &middot; Comic Basics</span>
+        <h3><a href="https://www.comicbasics.com/spider-man-brand-new-day-swings-back-into-theaters-with-a-secret-avengers-doomsday-scene-and-a-shot-at-history/" target="_blank" rel="noopener noreferrer">Spider-Man: Brand New Day Swings Back Into Theaters With a Secret Doomsday Scene and a Shot at History</a></h3>
+        <p>The record-breaking Spider-Man film returns Friday, Dec 4, in an extended cut with about 10 minutes of new footage &mdash; including Rosario Dawson&rsquo;s restored Claire Temple scene &mdash; and, per the New York Times, a deleted <em>Doomsday</em> scene at the very end. With fresh footage and the <em>Doomsday</em> tease, Sony has given audiences plenty of reasons to buy another ticket &mdash; and the re-release could rewrite the record books. In theaters Dec 4, exactly two weeks before <em>Doomsday</em>.</p>
       </article>
       <article class="news-item">
-        <span class="news-meta">Nov 29, 2026 &middot; JoBlo</span>
-        <h3><a href="https://www.joblo.com/box-office-hunger-games-sunrise-on-the-reaping-hexed-flops/amp/" target="_blank" rel="noopener noreferrer">Hunger Games Soars Past $400 Million Worldwide as Disney&rsquo;s Hexed Flops</a></h3>
-        <p><em>Sunrise on the Reaping</em> took $56 million over the weekend and $83 million across five days, for a $231 million domestic total &mdash; and past $400 million worldwide, already ahead of 2023&rsquo;s <em>Ballad of Songbirds &amp; Snakes</em> on both counts. Disney&rsquo;s $200 million <em>Hexed</em> managed just $20 million for the weekend and $32 million over five days, $57 million worldwide.</p>
+        <span class="news-meta">Nov 30, 2026 &middot; TheWrap</span>
+        <h3><a href="https://www.thewrap.com/creative-content/movies/dune-part-three-delays-premiere-storm/" target="_blank" rel="noopener noreferrer">Dune: Part Three Delays Premiere Over Severe Weather Forecast in Los Angeles</a></h3>
+        <p>Warner Bros. has pushed the <em>Dune: Part Three</em> world premiere one day &mdash; from tonight, Dec 1, to Wednesday, Dec 2 &mdash; as a severe winter storm bears down on Los Angeles, with a Level 3 flash-flood risk across Southern California. The premiere stays at the TCL Chinese Theatre at 7 p.m. The social-media embargo moves with it: first reactions now land Wednesday at 9:30 p.m. PT. The film itself still opens Dec 18, opposite <em>Doomsday</em>.</p>
       </article>
       <article class="news-item">
-        <span class="news-meta">Nov 29, 2026 &middot; Entertainment Weekly</span>
-        <h3><a href="https://ew.com/the-hunger-games-reaping-slow-thanksgiving-weekend-box-office-12287762" target="_blank" rel="noopener noreferrer">Hunger Games Keeps on Reaping and Focker-in-Law Starts Strong in Dreary Thanksgiving Weekend</a></h3>
-        <p><em>Sunrise on the Reaping</em> fell just 52% in its second weekend, taking $56 million domestically and $111.2 million globally. <em>Focker-in-Law</em> opened second with $26.4 million ($60.5 million worldwide) on a $90 million budget, while <em>Hexed</em> earned back only $20 million of its estimated $200 million budget at home. Overall the three-day total was down 23.5% from last year.</p>
+        <span class="news-meta">Nov 30, 2026 &middot; Geek Culture</span>
+        <h3><a href="https://geekculture.co/ryan-gosling-takes-flight-in-star-wars-starfighter-trailer/" target="_blank" rel="noopener noreferrer">Ryan Gosling Takes Flight in Star Wars: Starfighter Trailer</a></h3>
+        <p>Lucasfilm has dropped the first teaser for <em>Star Wars: Starfighter</em>, with Ryan Gosling as rogue pilot Kade Auberon &mdash; a cynical outlaw tasked with protecting a young boy, Rone, whose mother (Amy Adams) sent him to find Kade. The 90-second teaser opens on a quiet forest before a starfighter rips through a dogfight, and the film &mdash; shot for IMAX, including 70mm &mdash; opens May 28, 2027, the 50th anniversary weekend of the original <em>Star Wars</em>. The teaser will also screen in theaters ahead of <em>Doomsday</em> this December.</p>
       </article>
       <article class="news-item">
-        <span class="news-meta">Nov 29, 2026 &middot; Radio Times</span>
-        <h3><a href="https://www.radiotimes.com/movies/scifi/dune-part-three-denis-villeneuve-paul-atreides-final-newsupdate/" target="_blank" rel="noopener noreferrer">Dune: Part Three Director Teases Final Paul Atreides Image That Has &ldquo;Haunted&rdquo; Him for Years</a></h3>
-        <p>Denis Villeneuve has teased a haunting final image of Paul Atreides (Timoth&eacute;e Chalamet) in the climactic part of the trilogy, which picks up two decades after the previous film, with Paul now Emperor of the Known Universe. Villeneuve will move on to James Bond after <em>Dune</em>. <em>Dune: Part Three</em> opens in UK cinemas Dec 18 &mdash; the same day as <em>Doomsday</em>.</p>
+        <span class="news-meta">Dec 1, 2026 &middot; The Trent</span>
+        <h3><a href="https://www.thetrentonline.com/thanksgiving-box-office-2026-hunger-games-disney-hexed/" target="_blank" rel="noopener noreferrer">Thanksgiving Box Office 2026: Hunger Games Dominates</a></h3>
+        <p><em>Sunrise on the Reaping</em> dominated Thanksgiving with $83.5 million over five days in North America &mdash; $56.8 million over the three-day weekend &mdash; and has now passed $419.2 million worldwide in just ten days, already ahead of the entire global run of 2023&rsquo;s <em>Ballad of Songbirds &amp; Snakes</em>. <em>Focker-in-Law</em> took second with $39.5 million over five days, while Disney&rsquo;s <em>Hexed</em> managed $32 million against a reported $200 million budget. Overall Thanksgiving ticket sales were down about 23% on last year.</p>
       </article>
       <article class="news-item">
-        <span class="news-meta">Nov 26, 2026 &middot; Radio Times</span>
-        <h3><a href="https://www.radiotimes.com/movies/scifi/disney-film-release-dates-incredibles-3-avatar-4-marvel-newsupdate/" target="_blank" rel="noopener noreferrer">Disney Affirms Release Dates for Avatar 4, Black Panther 3, Incredibles 3 and a New X-Men Film</a></h3>
-        <p>Disney has firmed up a wave of dates at its Upfront &rsquo;27 event: <em>Avatar 4</em> is still pencilled in for Dec 21, 2029, the rebooted <em>X-Men</em> film arrives May 5, 2028, and <em>Black Panther 3</em> caps off 2028 on Dec 15, with Ryan Coogler returning and David Jonsson leading as Prince T&rsquo;Challa II. <em>Fire and Ash</em> reached just shy of $1.5 billion worldwide.</p>
+        <span class="news-meta">Nov 28, 2026 &middot; 9to5Marvel</span>
+        <h3><a href="https://www.9to5marvel.com/violent-night-2-release-date-cast-trailer/" target="_blank" rel="noopener noreferrer">Violent Night 2 Opens Friday: Harbour&rsquo;s Killer Santa Is Back, With Kristen Bell as Mrs. Claus</a></h3>
+        <p>David Harbour&rsquo;s killer Santa returns this Friday, Dec 4, with Kristen Bell joining as Mrs. Claus and Jared Harris as the villain. The R-rated sequel opens in an estimated 3,100 locations, with advance screenings from Dec 2, and trackers put its opening at $8&ndash;12 million &mdash; just below the first film&rsquo;s $13.4 million start. It arrives two weeks before Harbour turns up again as Red Guardian in <em>Doomsday</em>.</p>
       </article>
       <article class="news-item">
-        <span class="news-meta">Nov 29, 2026 &middot; Totally The Bomb</span>
-        <h3><a href="https://totallythebomb.com/christmas-movies-in-theaters-december-2026/" target="_blank" rel="noopener noreferrer">Christmas Movies in Theaters This December, Including the Biggest Box Office Fight of the Year</a></h3>
-        <p>December&rsquo;s slate is led by the Dec 18 showdown the internet calls Dunesday &mdash; <em>Avengers: Doomsday</em> and <em>Dune: Part Three</em> opening the same day, with Warner Bros. locking up the IMAX screens for <em>Dune</em>. Before that, horror sequel <em>Five Nights at Freddy&rsquo;s 2</em> lands Dec 5. Dates checked Nov 29, 2026.</p>
+        <span class="news-meta">Nov 30, 2026 &middot; FilmyHigh</span>
+        <h3><a href="https://filmyhigh.com/wicked-for-good-box-office-second-weekend/" target="_blank" rel="noopener noreferrer">Wicked: For Good Holds Strong at Thanksgiving &mdash; $62.8M Second Weekend, $270.4M Domestic and $393M Worldwide</a></h3>
+        <p><em>Wicked: For Good</em> added $62.8 million over its second weekend &mdash; $93 million across the five-day holiday &mdash; taking it to $270.4 million domestic and $393.3 million worldwide after ten days. Screen Daily notes the film is on course to pass $300 million in North America, with the Christmas season still ahead.</p>
       </article>
     </div>
     <p class="news-note">Headlines and summaries by Blockbuster Zone. Full stories live on the original publishers&rsquo; sites &mdash; tap a headline to read the whole article there.</p>
@@ -755,7 +773,7 @@ dialog{max-height:calc(100dvh - 24px);overflow-y:auto}
   <section class="row" data-homeblock id="calendarSection">
     <div class="row-head">
       <h2>Release <em>Calendar</em></h2>
-      <p>Every date that matters between now and the end of 2027, in order. U.S. theatrical dates — studios do move them, so this is the plan as of November 30, 2026.</p>
+      <p>Every date that matters between now and the end of 2027, in order. U.S. theatrical dates — studios do move them, so this is the plan as of December 1, 2026.</p>
     </div>
     <table class="calendar">
       <thead><tr><th scope="col">Date</th><th scope="col">Movie</th><th scope="col">Studio / Notes</th></tr></thead>
@@ -791,7 +809,7 @@ dialog{max-height:calc(100dvh - 24px);overflow-y:auto}
       <p>Blockbuster Zone is owned and operated by <strong>Sean O'Friel</strong>. It is a movie hub in the same spirit as a streaming home page: what's playing right now, what's coming up next, and the films from the last ten years that are actually worth your time. No endless scroll of filler — just the releases, the dates, and the box office, kept straight.</p>
       <p>Right now the story of the season is December 18, 2026: Marvel's <em>Avengers: Doomsday</em> and Denis Villeneuve's <em>Dune: Part Three</em> opening on the very same day. Pick a side — or do the double feature.</p>
       <p>Staying in instead? Our <strong>Stream Free</strong> section rounds up the best legal places to watch movies for free — Tubi, Pluto TV, The Roku Channel, Fandango at Home, and more — no subscription required. <button type="button" class="foot-link" data-nav="freestream" style="font-size:14px;padding-left:2px">Browse Stream Free →</button></p>
-      <p class="sources">Release dates and box-office figures checked November 30, 2026, from
+      <p class="sources">Release dates and box-office figures checked December 1, 2026, from
         <a href="https://ew.com/2026-movie-release-premiere-dates-11877222" target="_blank" rel="noopener noreferrer">Entertainment Weekly's 2026 release guide</a>,
         <a href="https://editorial.rottentomatoes.com/article/2026-holiday-movie-preview/" target="_blank" rel="noopener noreferrer">Rotten Tomatoes' holiday preview</a>,
         <a href="https://www.metacritic.com/news/upcoming-movie-release-dates-schedule/" target="_blank" rel="noopener noreferrer">Metacritic's release calendar</a>, and
@@ -816,7 +834,7 @@ dialog{max-height:calc(100dvh - 24px);overflow-y:auto}
       <p>Your watched marks, star ratings, and short reviews are stored only in your own browser&rsquo;s local storage on your device. They are never sent to us or anyone else, and clearing your browser data deletes them.</p>
       <ul>
         <li><strong>Email:</strong> If you email us, we receive your email address and the contents of your message. We use them only to read and reply to you.</li>
-        <li><strong>Features in your browser:</strong> The movie search and the &ldquo;My List&rdquo; feature run entirely in your browser, on your device. Your My List picks are kept only in the page&rsquo;s memory while the page is open. They are not saved, stored on a server, or sent anywhere, and they clear when you reload or leave the page.</li>
+        <li><strong>Features in your browser:</strong> The movie search runs entirely in your browser, on your device. Nothing you search for is saved, stored on a server, or sent anywhere.</li>
         <li><strong>Hosting logs:</strong> This site is hosted on GitHub Pages. Like any web host, GitHub may automatically log standard technical information (such as your IP address and browser type) when your browser requests a page. That processing is governed by GitHub&rsquo;s own privacy policy, not by us.</li>
       </ul>
       <h3>Cookies and advertising</h3>
@@ -826,7 +844,7 @@ dialog{max-height:calc(100dvh - 24px);overflow-y:auto}
         <li><strong>Google AdSense.</strong> This site is prepared to show ads through Google AdSense. When AdSense ads are served, third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website and other websites on the internet.</li>
         <li><strong>Personalized ads.</strong> Google&rsquo;s use of advertising cookies enables Google and its partners to serve ads to you based on your visits to this site and/or other sites. You can opt out of personalized advertising by visiting Google&rsquo;s My Ad Center / Ads Settings, and you can opt out of some third-party vendors&rsquo; use of cookies for personalized advertising at aboutads.info. Turning off personalization does not remove ads; it makes them less tailored.</li>
         <li><strong>More from Google.</strong> Google explains how it uses information from sites that use its services in <a href="https://policies.google.com/technologies/partner-sites?hl=en-GB&amp;gl=uk" target="_blank" rel="noopener noreferrer">&ldquo;How Google uses information from sites or apps that use our services&rdquo;</a> and in <a href="https://support.google.com/adsense/answer/9007347" target="_blank" rel="noopener noreferrer">&ldquo;How Google uses AdSense data.&rdquo;</a></li>
-        <li><strong>Your browser controls.</strong> You can block or delete cookies in your browser settings at any time. The site&rsquo;s movie listings, search, and My List still work without advertising cookies.</li>
+        <li><strong>Your browser controls.</strong> You can block or delete cookies in your browser settings at any time. The site&rsquo;s movie listings and search still work without advertising cookies.</li>
       </ul>
       <h3>External links and trailers</h3>
       <p>Pages on Blockbuster Zone link out to other sites — for example, YouTube for official trailers, and Entertainment Weekly, Rotten Tomatoes, Metacritic, and Box Office Mojo as sources. When you follow a link, that site&rsquo;s own privacy policy applies. We do not control, and are not responsible for, the privacy practices of other sites.</p>
@@ -946,13 +964,24 @@ dialog{max-height:calc(100dvh - 24px);overflow-y:auto}
       <ul>
         <li><strong>Opt out of personalized ads:</strong> You can turn off personalized advertising in Google&rsquo;s My Ad Center / Ads Settings. You will still see ads, but they will not be based on your visits and interests.</li>
         <li><strong>Third-party vendors:</strong> You can opt out of some third-party vendors&rsquo; use of cookies for personalized advertising at aboutads.info.</li>
-        <li><strong>Block cookies:</strong> You can block or delete cookies in your browser settings. The movie listings, search, trailers, and My List on this site still work.</li>
+        <li><strong>Block cookies:</strong> You can block or delete cookies in your browser settings. The movie listings, search, and trailers on this site still work.</li>
       </ul>
       <p>Google explains its practices in <a href="https://policies.google.com/technologies/partner-sites?hl=en-GB&amp;gl=uk" target="_blank" rel="noopener noreferrer">&ldquo;How Google uses information from sites or apps that use our services&rdquo;</a> and <a href="https://support.google.com/adsense/answer/9007347" target="_blank" rel="noopener noreferrer">&ldquo;How Google uses AdSense data.&rdquo;</a> Our own handling of information is covered in full in the Privacy Policy, linked in the footer.</p>
       <h3>Editorial independence</h3>
       <p>Google and AdSense advertisers do not choose, review, or influence Blockbuster Zone&rsquo;s movie coverage, release dates, rankings, or Top 10. Showing an ad is not an endorsement of the advertiser or its products by Blockbuster Zone or its owner, Sean O&rsquo;Friel.</p>
       <h3>Questions</h3>
       <p>Questions about advertising on this site can be sent through the Contact Us page, or by email to <a href="mailto:sean.ofriel@aol.com?subject=Blockbuster%20Zone%20AdSense">sean.ofriel@aol.com</a>.</p>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section class="row search-bottom">
+    <div class="search-bottom-in">
+      <label class="searchbox">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="#C9D1DE" stroke-width="2"/><path d="M20 20l-3.8-3.8" stroke="#C9D1DE" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="searchInput" type="search" placeholder="Search movies…" aria-label="Search movies" />
+      </label>
     </div>
   </section>
 </div>
@@ -969,7 +998,7 @@ dialog{max-height:calc(100dvh - 24px);overflow-y:auto}
       <button type="button" class="foot-link" data-page="advertise">Advertise With Us</button>
       <button type="button" class="foot-link" data-page="adsense">AdSense</button>
     </nav>
-    <p>Upcoming movies · Now showing · Top 10 of the past 10 years · Top 10 Movies of All Time · Where to stream movies free — updated November 30, 2026. Blockbuster Zone is owned and operated by Sean O&rsquo;Friel.</p>
+    <p>Upcoming movies · Now showing · Top 10 of the past 10 years · Top 10 Movies of All Time · Where to stream movies free — updated December 1, 2026. Blockbuster Zone is owned and operated by Sean O&rsquo;Friel.</p>
     <p class="fairuse"><b>Fair use &amp; image credits:</b> Movie posters and promotional images are © their respective studios and rights holders (including Marvel Studios, Warner Bros., Disney, Universal, Sony, Lionsgate, Paramount, DC Studios, A24 and Searchlight Pictures). They are shown here in low resolution under fair use (17 U.S.C. § 107) solely to identify each film for editorial information and commentary. Blockbuster Zone is an independent, editorial movie-information page, is not affiliated with or endorsed by any studio, and does not sell or redistribute these images.</p>
     <p class="fairuse"><b>Affiliate disclosure:</b> Some Buy / Rent links on this site are affiliate links — including links to Prime Video, Apple TV, Google Play, and Fandango at Home. If you rent or buy a movie through one of them, Blockbuster Zone may earn a commission at no extra cost to you. As an Amazon Associate, Blockbuster Zone earns from qualifying purchases.</p>
   </div>
@@ -990,7 +1019,7 @@ dialog{max-height:calc(100dvh - 24px);overflow-y:auto}
     <p id="dlgDesc"></p>
     <p class="score" id="dlgExtra"></p>
     <p class="photo-note" id="dlgPhotoNote"></p>
-    <div class="dlg-actions"><a class="btn btn-gold trailer-btn" id="dlgTrailer" href="#" target="_blank" rel="noopener noreferrer">▶ Watch Trailer</a><button class="btn btn-ghost" type="button" id="dlgAdd">+ My List</button></div>
+    <div class="dlg-actions"><a class="btn btn-gold trailer-btn" id="dlgTrailer" href="#" target="_blank" rel="noopener noreferrer">▶ Watch Trailer</a></div>
     <div class="dlg-personal">
       <div class="dlg-personal-row">
         <button class="btn btn-ghost" type="button" id="dlgWatch">Mark watched</button>
@@ -1067,7 +1096,7 @@ function P(id){ return POSTERS[id] || ""; }
 <script>
 var MOVIES = [
 /* ---------- NOW SHOWING ---------- */
-{id:"hunger-games-sunrise",sec:"now",title:"The Hunger Games: Sunrise on the Reaping",genre:"Action · Adventure",date:"Nov 20, 2026",dateShort:"Nov 20",studio:"Lionsgate",director:"Francis Lawrence (franchise)",cast:"",desc:"Opened Friday, Nov 20, in 4,018 theaters including IMAX — the longest film in the franchise at 158 minutes. The numbers are confirmed: $21.25 million in previews — the second-best in franchise history, behind Catching Fire’s $25.2 million — then a $56 million Friday, $119.3 million for the weekend and $224.3 million worldwide ($105 million overseas) in the final actuals. That makes it Lionsgate’s first $100 million opener since Mockingjay – Part 2 in 2015, the fifth-biggest opening of 2026, and the fourth-biggest in franchise history — just behind Mockingjay Part 1’s $121.9M. It took about 70% of all domestic box office for the weekend and opened No. 1 in 81 of 84 international markets. It also set a franchise IMAX record with $26.4 million — Imax’s second-best November opening ever. The reviews are in: 74% on Rotten Tomatoes from 101 reviews — third-best in the franchise behind Catching Fire at 90% and the original at 85% — with Metacritic cooler at 55, but audiences love it: a 95% audience score, the best in the franchise, and an A- CinemaScore. 24 years before Katniss, the 50th Hunger Games — the Second Quarter Quell — sends twice the tributes into the arena. Joseph Zada stars as a young Haymitch Abernathy, with Jennifer Lawrence, Josh Hutcherson and Woody Harrelson returning for at least one scene. Suzanne Collins has seen the finished film. Critics are split: The Wrap calls it the best Hunger Games since Catching Fire, while Variety finds it “meandering” and Deadline “tired”. Since opening weekend it has kept rolling: a record $16 million Tuesday — the biggest Tuesday in Lionsgate history — puts its five-day total at $148.2 million, and Wednesday brought another $15.1 million, taking the running cume past $163 million, Thanksgiving Day added $11.6 million more, and Black Friday brought $22.5 million — crossing $200 million domestic on Saturday. Final actuals: $56.7 million for the Friday-to-Sunday weekend and $83.5 million over five days, for a $231.6 million domestic total and past $400 million worldwide — already ahead of 2023’s Ballad of Songbirds & Snakes ($166 million domestic, $363 million worldwide) on both counts.",extra:"In theaters now · $119.3M domestic · $224.3M global · $26.4M IMAX · Lionsgate’s first $100M+ opener since 2015 · A- CinemaScore · 95% audience score · $231.6M domestic · $400M+ worldwide · $83.5M Thanksgiving 5-day",v:5},
+{id:"hunger-games-sunrise",sec:"now",title:"The Hunger Games: Sunrise on the Reaping",genre:"Action · Adventure",date:"Nov 20, 2026",dateShort:"Nov 20",studio:"Lionsgate",director:"Francis Lawrence (franchise)",cast:"",desc:"Opened Friday, Nov 20, in 4,018 theaters including IMAX — the longest film in the franchise at 158 minutes. The numbers are confirmed: $21.25 million in previews — the second-best in franchise history, behind Catching Fire’s $25.2 million — then a $56 million Friday, $119.3 million for the weekend and $224.3 million worldwide ($105 million overseas) in the final actuals. That makes it Lionsgate’s first $100 million opener since Mockingjay – Part 2 in 2015, the fifth-biggest opening of 2026, and the fourth-biggest in franchise history — just behind Mockingjay Part 1’s $121.9M. It took about 70% of all domestic box office for the weekend and opened No. 1 in 81 of 84 international markets. It also set a franchise IMAX record with $26.4 million — Imax’s second-best November opening ever. The reviews are in: 74% on Rotten Tomatoes from 101 reviews — third-best in the franchise behind Catching Fire at 90% and the original at 85% — with Metacritic cooler at 55, but audiences love it: a 95% audience score, the best in the franchise, and an A- CinemaScore. 24 years before Katniss, the 50th Hunger Games — the Second Quarter Quell — sends twice the tributes into the arena. Joseph Zada stars as a young Haymitch Abernathy, with Jennifer Lawrence, Josh Hutcherson and Woody Harrelson returning for at least one scene. Suzanne Collins has seen the finished film. Critics are split: The Wrap calls it the best Hunger Games since Catching Fire, while Variety finds it “meandering” and Deadline “tired”. Since opening weekend it has kept rolling: a record $16 million Tuesday — the biggest Tuesday in Lionsgate history — puts its five-day total at $148.2 million, and Wednesday brought another $15.1 million, taking the running cume past $163 million, Thanksgiving Day added $11.6 million more, and Black Friday brought $22.5 million — crossing $200 million domestic on Saturday. Final actuals: $56.7 million for the Friday-to-Sunday weekend and $83.5 million over five days, for a $231.6 million domestic total and $419.2 million worldwide — already ahead of 2023’s Ballad of Songbirds & Snakes ($166 million domestic, $363 million worldwide) on both counts.",extra:"In theaters now · $119.3M domestic · $224.3M global · $26.4M IMAX · Lionsgate’s first $100M+ opener since 2015 · A- CinemaScore · 95% audience score · $231.6M domestic · $419.2M worldwide · $83.5M Thanksgiving 5-day",v:5},
 {id:"i-play-rocky",sec:"now",title:"I Play Rocky",genre:"Drama",date:"Nov 20, 2026",dateShort:"Nov 20",studio:"Amazon MGM",director:"Peter Farrelly",cast:"",desc:"The true story of how Sylvester Stallone fought to play Rocky himself. Limited November 6, wide November 20 — and opening-night audiences gave it a rare A+ CinemaScore, the highest grade the survey hands out. It took $3.8 million on Friday in 2,477 theaters, for a $9.3 million wide weekend and about $10.4 million total — good for No. 2 — on the 50th anniversary weekend of the original Rocky, with a 98% audience score behind it.",extra:"In theaters now · A+ CinemaScore · $3.8M Friday · $9.3M weekend · No. 2",v:6},
 {id:"godzilla-minus-zero",sec:"now",title:"Godzilla Minus Zero",genre:"Sci-Fi · Action",date:"Nov 6, 2026",dateShort:"In Theaters",studio:"Toho / GKIDS",director:"",cast:"",desc:"Past $100M worldwide — $104.8M after its second weekend, with $48.9M domestic. The second weekend took $8.3M, a 73% drop from opening, the steepest sophomore fall for a first-run Godzilla film — but against a reported $20M budget it is already a huge hit, and it officially passed Avengers: Endgame Encore's domestic total in its first week. In Japan it is a different story: a $5.4M second weekend, down just 23.9% — the biggest second weekend in franchise history there — for $25.1M and 2.5 million admissions, and it is about to pass Minus One’s $113.9M global total.",extra:"Weekend Nov 6–8: $30.6M · Weekend Nov 13–15: $8.3M · $48.9M domestic · $104.8M worldwide · Japan 2nd weekend: $5.4M (-23.9%, franchise record)",v:6},
 {id:"cat-in-the-hat",sec:"now",title:"The Cat in the Hat",genre:"Animation · Family",date:"Nov 6, 2026",dateShort:"In Theaters",studio:"Warner Bros.",director:"—",cast:"",desc:"Dr. Seuss's most famous troublemaker returned in a new animated feature — No. 2 in its second weekend with $11.4M, for $38.2M domestic and $55.8M worldwide so far.",extra:"Weekend Nov 6–8: $20.0M · Weekend Nov 13–15: $11.4M · $38.2M domestic · $55.8M worldwide",v:3},
@@ -1085,8 +1114,8 @@ var MOVIES = [
 {id:"violent-night-2",sec:"upcoming",title:"Violent Night 2",genre:"Action · Comedy",date:"Dec 4, 2026",dateShort:"Dec 4",studio:"Universal",director:"—",cast:"David Harbour",desc:"Santa is back on the naughty list. The sequel to the surprise holiday action hit opens the first weekend of December.",extra:"Opens Friday, December 4, 2026",v:6},
 {id:"behemoth",sec:"upcoming",title:"Behemoth!",genre:"Drama · Music",date:"Dec 4, 2026",dateShort:"Dec 4",studio:"Searchlight Pictures",director:"Tony Gilroy",cast:"Pedro Pascal",desc:"Tony Gilroy's music-world drama, one of the early-December awards-season plays from Searchlight.",extra:"Opens Friday, December 4, 2026",v:5},
 {id:"the-odyssey",sec:"upcoming",title:"The Odyssey",genre:"Epic",date:"Dec 11, 2026",dateShort:"Dec 11",studio:"Universal",director:"Christopher Nolan",cast:"Matt Damon · Tom Holland · Anne Hathaway",desc:"Nolan's epic closed its first run as Universal's highest-grossing film ever — $1.80B worldwide — and returns to 1,000+ screens, IMAX 70mm included, on December 11.",extra:"Returns Friday, December 11, 2026 · $1.80B worldwide (reported)",v:4},
-{id:"avengers-doomsday",sec:"upcoming",title:"Avengers: Doomsday",genre:"Superhero · Sci-Fi",date:"Dec 18, 2026",dateShort:"Dec 18",studio:"Marvel Studios / Disney",director:"Anthony & Joe Russo",cast:"Robert Downey Jr. as Doctor Doom · Pedro Pascal · Vanessa Kirby",desc:"Robert Downey Jr. returns to Marvel — as the villain. The final trailer is OUT — Marvel posted it Monday, Nov 23 at 9 a.m. ET, and it exploded: 563 million views in its first 24 hours — the most-viewed Disney trailer ever — and No. 1 trending. The three-minute-fifteen-second trailer opens with Steve Rogers returning to Peggy Carter — and raising a son with her, Steven Grant Rogers — then brings in the X-Men, Shang-Chi and the New Avengers against Doctor Doom. James Marsden’s Cyclops delivers the line fans waited decades for: “To me, my X-Men!” Hayley Atwell was right: she told fans at a Broadway stage door on Nov 20 that the trailer was dropping Nov 23 — “I watched the trailer. I was like, ‘This is amazing.’” She added “there’s going to be some feelings.” The next dated appointment is tonight: the “special sneak peek” in ABC’s The Wonderful World of Disney: Holiday Spectacular, Monday, November 30 at 8 p.m. ET. Joe Russo revealed at the Doha Film Festival how the plot was born: co-writer Stephen McFeely called him and asked, “What would happen if you left the cameras rolling at the end of everything? What’s the very next scene that happens?” — and the idea became “what if happiness is finite? What if you have to take happiness from someone else to create your own happiness?” The Russos told Empire the final 40 minutes play like pure survival horror — “In Endgame, the final battle was a celebration of ten years of victories. The third act of Doomsday is the exact opposite. There won’t be a moment of opening portals to save them. The instant Doctor Doom enters the battlefield, the music stops.” A Marvel LATAM teaser has Doom saying, “All of you have lived stolen lives.” A new 30-second TV spot ends in Latveria, where Steve Rogers summons lightning with Mjolnir beside a memorial naming Doom’s wife and son — Malachi Von Doom. The final trailer’s closing shot has Doom bringing back an army of Sentinels to surround the assembled heroes. Reviews are reported to land Tuesday, Dec 15 at 3 p.m. PT / 6 p.m. ET, three days before opening, though Marvel has not confirmed the date. And the Spider-Man: Brand New Day extended cut, back in theaters Dec 4, reportedly ends with a scene cut from Doomsday, per the New York Times. A countdown guide checked against Marvel, Disney and press pages on Nov 29 lists every date left — tonight’s ABC sneak peek, Doom’s Disneyland debut Dec 11, the Los Angeles premiere Dec 14 and the reported review embargo Dec 15 — plus a 15-title Disney+ watchlist to catch up before opening night. Tonight’s sneak peek airs during ABC’s Holiday Spectacular (8–10 p.m. ET), with Kathryn Newton hosting the Avengers Campus segment; it streams from 3 a.m. ET tomorrow on Disney+, Hulu and YouTube, and a second round of new footage lands Friday, Dec 4, with the Spider-Man: Brand New Day re-release. Collider’s Nov 30 read of the final trailer argues the film’s real star isn’t Doom at all — it’s Steve Rogers, whose Endgame time-travel choices may have set the incursions in motion. Presales just crossed $100 million domestic with 18 days to go — the third-biggest presales window ever, passing Spider-Man: No Way Home’s $78M (Brand New Day sits at $150M, Endgame at $130M). The 90-second featurette, “Avengers: Doomsday | The Return,” has Downey reflecting on Iron Man and Doom in an empty cinema (“New mask. Same task.”), plus 11 character posters — and a new sneak peek has Downey talking about making his peace with Tony Stark’s death before returning as Doom. Fresh footage keeps coming: a 29-second Visa TV spot with Thor, Gambit, Beast and the Thing, and on Nov 19 the Russos dropped a ScreenX promo with new shots — Reed Richards standing behind Steve Rogers as he briefs the Avengers, and Shang-Chi and Gambit fighting in the halls of the X-Mansion. Kevin Feige confirmed a deleted Deadpool & Wolverine scene is canon: Channing Tatum’s Gambit escaped the Void, which is how he’s back. Sebastian Stan told Empire that Bucky shares scenes with Steve Rogers and Sam Wilson, but with a cast this huge “we’re all a little bit spread out.” Marvel’s official Doomsday Clock is in its final 18-day stretch, and the film is officially one month away as of Nov 18 — the first Avengers movie since Endgame. Presales are a frenzy: India sold nearly 50,000 tickets within hours of booking opening, and in North America Doomsday sold about ten times more tickets than Dune: Part Three between Nov 12–14. The first trade tracking is in: NRG has the opening at $270M+, the highest number it has ever recorded at three weeks out — and Box Office Theory still sees $375–424M, which would be the first $400M opening ever. Dune is at $75M+, for a combined weekend that could top $350M, with some forecasts nearing $500M. Empire’s cover story confirms Sam Wilson’s Avengers: Thor, Ant-Man, Shang-Chi and the new Falcon, Joaquin Torres. A new Disney+ Countdown spot ends on a fresh Doom line — “Now you must answer to me. For I am Doom.” Avengers: Endgame: Encore is streaming now on Disney+. And Disney+ now sells Doomsday tickets in its own app — subscribers buy through Fandango from a new Tickets tab, after presales passed $50M back in September, with more than 70% of advance tickets for Infinity Vision screens. The Russo brothers direct the biggest opening of the year — 165 minutes, in theaters December 18. And the surprises keep coming: Marvel has now confirmed Hailee Steinfeld returns as Kate Bishop — revealed in a Disney+ spot tied to her new film Hexed — and Entertainment Weekly’s new cover story gives the first full look at Kelsey Grammer’s Beast, plus a still of Ant-Man, Red Guardian and the Human Torch together aboard the Fantastic Four’s ship. Kevin Feige told EW that Doomsday is “a culmination of what’s come before” and Secret Wars is “a launching pad” for Marvel’s 2028 films. The trailer breakdowns keep coming: the final trailer opens with Steve and Peggy keeping a secret from their own son, the Fantastic Four land on the lawn, and Kate Bishop gets her first shot — plus a new theatrical poster, Disney+ in-app ticketing, and Infinity Vision screens.",extra:"Opens Friday, December 18, 2026 · Infinity Vision screens · Final trailer: OUT — 563M views, Disney’s most-viewed ever · New TV spot: Doom’s son Malachi · Reviews Dec 15 (reported) · Tickets on sale in the Disney+ app · Presales past $100M · Tracking $375–424M · Sneak peek on ABC Nov 30 (tonight) · Kate Bishop confirmed · First full Beast look",v:5},
-{id:"dune-part-three",sec:"upcoming",title:"Dune: Part Three",genre:"Sci-Fi · Epic",date:"Dec 18, 2026",dateShort:"Dec 18",studio:"Warner Bros.",director:"Denis Villeneuve",cast:"Timothée Chalamet · Zendaya",desc:"The final trailer is out — Denis Villeneuve completes his Dune trilogy, adapting Dune Messiah, opening the same day as Avengers: Doomsday, with IMAX screens locked in for three weeks. It runs 2 hours 30 minutes per AMC, and Warner Bros. is holding “Dune Insider” IMAX early screenings on Dec 14–15. NRG’s first trade tracking has it at $75M+ domestic (Box Office Pro still sees $85–100M) — and paired with Doomsday’s $270M+, the Dec 18 weekend could top $350M, with some forecasts nearing $500M. Villeneuve told Time he’s “praying” for Part Three against Doomsday — “It’s a T. Rex” — while teasing major changes from the novel. A $100M opening would be the biggest ever for a film that didn’t finish No. 1 — Inside Out’s $90.4M has held that record since 2015. North American presales have now passed $25M — better than The Odyssey’s pace — and London’s BFI IMAX shifted 33,000 tickets in a day. In India, Dune has already sold 15,000+ tickets nearly four weeks out — almost 90% of them for IMAX — and paid previews start Dec 16 at 5 p.m. The first two Dune films return to theatres Dec 4 for a week, with screenings carrying an exclusive Part Three glimpse. Warner Bros. is confident enough to lift the social-media reactions embargo on Dec 2, with full reviews Dec 9. CeraVe is now the “official moisturizer of Arrakis.” A new teaser puts Zendaya’s Chani front and centre as the finale closes in. Fans call it “Dunesday.”",extra:"Opens Friday, December 18, 2026 · 2h 30m · Paid previews Dec 16 · Dune 1 & 2 back in theatres Dec 4 · Tracking $75M+ (NRG)",v:3},
+{id:"avengers-doomsday",sec:"upcoming",title:"Avengers: Doomsday",genre:"Superhero · Sci-Fi",date:"Dec 18, 2026",dateShort:"Dec 18",studio:"Marvel Studios / Disney",director:"Anthony & Joe Russo",cast:"Robert Downey Jr. as Doctor Doom · Pedro Pascal · Vanessa Kirby",desc:"Robert Downey Jr. returns to Marvel — as the villain. The final trailer is OUT — Marvel posted it Monday, Nov 23 at 9 a.m. ET, and it exploded: 563 million views in its first 24 hours — the most-viewed Disney trailer ever — and No. 1 trending. The three-minute-fifteen-second trailer opens with Steve Rogers returning to Peggy Carter — and raising a son with her, Steven Grant Rogers — then brings in the X-Men, Shang-Chi and the New Avengers against Doctor Doom. James Marsden’s Cyclops delivers the line fans waited decades for: “To me, my X-Men!” Hayley Atwell was right: she told fans at a Broadway stage door on Nov 20 that the trailer was dropping Nov 23 — “I watched the trailer. I was like, ‘This is amazing.’” She added “there’s going to be some feelings.” The ABC sneak peek aired last night — and it was mostly a tour of Avengers Campus with Kathryn Newton, ending with Doctor Doom arriving at the park, plus a trailer montage. Fans online asked where the new movie footage was: the only movie footage was the previously released “3 Teams” TV spot. Joe Russo revealed at the Doha Film Festival how the plot was born: co-writer Stephen McFeely called him and asked, “What would happen if you left the cameras rolling at the end of everything? What’s the very next scene that happens?” — and the idea became “what if happiness is finite? What if you have to take happiness from someone else to create your own happiness?” The Russos told Empire the final 40 minutes play like pure survival horror — “In Endgame, the final battle was a celebration of ten years of victories. The third act of Doomsday is the exact opposite. There won’t be a moment of opening portals to save them. The instant Doctor Doom enters the battlefield, the music stops.” A Marvel LATAM teaser has Doom saying, “All of you have lived stolen lives.” A new 30-second TV spot ends in Latveria, where Steve Rogers summons lightning with Mjolnir beside a memorial naming Doom’s wife and son — Malachi Von Doom. The final trailer’s closing shot has Doom bringing back an army of Sentinels to surround the assembled heroes. Reviews are reported to land Tuesday, Dec 15 at 3 p.m. PT / 6 p.m. ET, three days before opening, though Marvel has not confirmed the date. And the Spider-Man: Brand New Day extended cut, back in theaters Dec 4, reportedly ends with a scene cut from Doomsday, per the New York Times. A countdown guide checked against Marvel, Disney and press pages on Nov 29 lists every date left — last night’s ABC sneak peek, Doom’s Disneyland debut Dec 11, the Los Angeles premiere Dec 14 and the reported review embargo Dec 15 — plus a 15-title Disney+ watchlist to catch up before opening night. Last night’s sneak peek streams from 3 a.m. ET today on Disney+, Hulu and YouTube, and a second round of new footage lands Friday, Dec 4, with the Spider-Man: Brand New Day re-release. Collider’s Nov 30 read of the final trailer argues the film’s real star isn’t Doom at all — it’s Steve Rogers, whose Endgame time-travel choices may have set the incursions in motion. Presales just crossed $100 million domestic with 17 days to go — the third-biggest presales window ever, passing Spider-Man: No Way Home’s $78M (Brand New Day sits at $150M, Endgame at $130M). The 90-second featurette, “Avengers: Doomsday | The Return,” has Downey reflecting on Iron Man and Doom in an empty cinema (“New mask. Same task.”), plus 11 character posters — and a new sneak peek has Downey talking about making his peace with Tony Stark’s death before returning as Doom. Fresh footage keeps coming: a 29-second Visa TV spot with Thor, Gambit, Beast and the Thing, and on Nov 19 the Russos dropped a ScreenX promo with new shots — Reed Richards standing behind Steve Rogers as he briefs the Avengers, and Shang-Chi and Gambit fighting in the halls of the X-Mansion. Kevin Feige confirmed a deleted Deadpool & Wolverine scene is canon: Channing Tatum’s Gambit escaped the Void, which is how he’s back. Sebastian Stan told Empire that Bucky shares scenes with Steve Rogers and Sam Wilson, but with a cast this huge “we’re all a little bit spread out.” Marvel’s official Doomsday Clock is in its final 17-day stretch, and the film is officially one month away as of Nov 18 — the first Avengers movie since Endgame. Presales are a frenzy: India sold nearly 50,000 tickets within hours of booking opening, and in North America Doomsday sold about ten times more tickets than Dune: Part Three between Nov 12–14. The first trade tracking is in: NRG has the opening at $270M+, the highest number it has ever recorded at three weeks out — and Box Office Theory still sees $375–424M, which would be the first $400M opening ever. Dune is at $75M+, for a combined weekend that could top $350M, with some forecasts nearing $500M. Empire’s cover story confirms Sam Wilson’s Avengers: Thor, Ant-Man, Shang-Chi and the new Falcon, Joaquin Torres. A new Disney+ Countdown spot ends on a fresh Doom line — “Now you must answer to me. For I am Doom.” Avengers: Endgame: Encore is streaming now on Disney+. And Disney+ now sells Doomsday tickets in its own app — subscribers buy through Fandango from a new Tickets tab, after presales passed $50M back in September, with more than 70% of advance tickets for Infinity Vision screens. The Russo brothers direct the biggest opening of the year — 165 minutes, in theaters December 18. And the surprises keep coming: Marvel has now confirmed Hailee Steinfeld returns as Kate Bishop — revealed in a Disney+ spot tied to her new film Hexed — and Entertainment Weekly’s new cover story gives the first full look at Kelsey Grammer’s Beast, plus a still of Ant-Man, Red Guardian and the Human Torch together aboard the Fantastic Four’s ship. Kevin Feige told EW that Doomsday is “a culmination of what’s come before” and Secret Wars is “a launching pad” for Marvel’s 2028 films. The trailer breakdowns keep coming: the final trailer opens with Steve and Peggy keeping a secret from their own son, the Fantastic Four land on the lawn, and Kate Bishop gets her first shot — plus a new theatrical poster, Disney+ in-app ticketing, and Infinity Vision screens.",extra:"Opens Friday, December 18, 2026 · Infinity Vision screens · Final trailer: OUT — 563M views, Disney’s most-viewed ever · New TV spot: Doom’s son Malachi · Reviews Dec 15 (reported) · Tickets on sale in the Disney+ app · Presales past $100M · Tracking $375–424M · ABC sneak peek aired Nov 30 · Next: Spider-Man bonus scene Dec 4 · Kate Bishop confirmed · First full Beast look",v:5},
+{id:"dune-part-three",sec:"upcoming",title:"Dune: Part Three",genre:"Sci-Fi · Epic",date:"Dec 18, 2026",dateShort:"Dec 18",studio:"Warner Bros.",director:"Denis Villeneuve",cast:"Timothée Chalamet · Zendaya",desc:"The final trailer is out — Denis Villeneuve completes his Dune trilogy, adapting Dune Messiah, opening the same day as Avengers: Doomsday, with IMAX screens locked in for three weeks. It runs 2 hours 30 minutes per AMC, and Warner Bros. is holding “Dune Insider” IMAX early screenings on Dec 14–15. The world premiere was pushed one day — from Dec 1 to Wednesday, Dec 2 — as a severe winter storm hits Los Angeles, and the social-media embargo moves with it: first reactions now land Wednesday at 9:30 p.m. PT / 12:30 a.m. ET Thursday. NRG’s first trade tracking has it at $75M+ domestic (Box Office Pro still sees $85–100M) — and paired with Doomsday’s $270M+, the Dec 18 weekend could top $350M, with some forecasts nearing $500M. Villeneuve told Time he’s “praying” for Part Three against Doomsday — “It’s a T. Rex” — while teasing major changes from the novel. A $100M opening would be the biggest ever for a film that didn’t finish No. 1 — Inside Out’s $90.4M has held that record since 2015. North American presales have now passed $25M — better than The Odyssey’s pace — and London’s BFI IMAX shifted 33,000 tickets in a day. In India, Dune has already sold 15,000+ tickets nearly four weeks out — almost 90% of them for IMAX — and paid previews start Dec 16 at 5 p.m. The first two Dune films return to theatres Dec 4 for a week, with screenings carrying an exclusive Part Three glimpse. Warner Bros. is confident enough to lift the social-media reactions embargo on Dec 2, with full reviews Dec 9. CeraVe is now the “official moisturizer of Arrakis.” A new teaser puts Zendaya’s Chani front and centre as the finale closes in. Fans call it “Dunesday.”",extra:"Opens Friday, December 18, 2026 · 2h 30m · Paid previews Dec 16 · Dune 1 & 2 back in theatres Dec 4 · Tracking $75M+ (NRG) · World premiere Dec 2 (delayed a day by L.A. storm)",v:3},
 {id:"angry-birds-3",sec:"upcoming",title:"The Angry Birds Movie 3",genre:"Animation · Family",date:"Dec 23, 2026",dateShort:"Dec 23",studio:"Rovio / Sega",director:"—",cast:"",desc:"The flock flies back to theaters two days before Christmas for the holiday family crowd.",extra:"Opens Wednesday, December 23, 2026",v:3},
 {id:"jumanji-open-world",sec:"upcoming",title:"Jumanji: Open World",genre:"Adventure · Comedy",date:"Dec 25, 2026",dateShort:"Dec 25",studio:"Sony",director:"Jake Kasdan (franchise)",cast:"Dwayne Johnson · Jack Black · Kevin Hart · Karen Gillan",desc:"This time the game escapes into the real world. The Johnson–Hart–Black–Gillan team returns on Christmas Day.",extra:"Opens Friday, December 25, 2026",v:4},
 {id:"werwulf",sec:"upcoming",title:"Werwulf",genre:"Horror",date:"Dec 25, 2026",dateShort:"Dec 25",studio:"Focus Features",director:"Robert Eggers",cast:"",desc:"Robert Eggers follows Nosferatu with a 13th-century werewolf tale — the darkest possible Christmas Day counter-programming.",extra:"Opens Friday, December 25, 2026",v:6},
@@ -1126,12 +1155,11 @@ var TOP10ALLTIME = [
 ];
 
 var SECTIONS = [
-{key:"now",heading:"Now <em>Showing</em>",tag:"In theaters now",blurb:"What is actually on screens this week. Sunrise on the Reaping won Thanksgiving — $56.7M for the weekend, $83.5M over five days, $231.6M domestic and past $400M worldwide, already well past the lifetime domestic total of 2023’s Ballad of Songbirds & Snakes. Wicked: For Good added $62.8M for the weekend and is past $270M domestic, Focker-in-Law is second among the newcomers with a $39.5M five-day, Hexed flopped at $32M over five days against a reported $200M-plus budget, I Play Rocky is holding at $22.7M total, and Brad Pitt’s Cliff Booth is playing only on 252 IMAX screens ahead of its Dec 23 Netflix debut."},
+{key:"now",heading:"Now <em>Showing</em>",tag:"In theaters now",blurb:"What is actually on screens this week. Sunrise on the Reaping won Thanksgiving — $56.7M for the weekend, $83.5M over five days, $231.6M domestic and $419.2M worldwide, already well past the lifetime domestic total of 2023’s Ballad of Songbirds & Snakes. Wicked: For Good added $62.8M for the weekend and is past $270M domestic ($393.3M worldwide), Focker-in-Law is second among the newcomers with a $39.5M five-day, Hexed flopped at $32M over five days against a reported $200M-plus budget, I Play Rocky is holding at $22.7M total, and Brad Pitt’s Cliff Booth is playing only on 252 IMAX screens ahead of its Dec 23 Netflix debut. This Friday brings Violent Night 2 and the Spider-Man: Brand New Day extended cut — with its secret Doomsday scene."},
 {key:"upcoming",heading:"Upcoming <em>Hollywood Movies</em>",tag:"Nov – Dec 2026",blurb:"The rest of 2026, date by date — from the Spider-Man: Brand New Day extended cut on Dec 4 to the Dunesday double-header on December 18."},
 {key:"soon",heading:"Coming Soon <em>2027</em>",tag:"Next year",blurb:"The big dates already locked in for 2027: Spider-Verse, Superman, Batman, Gollum, and Secret Wars."}
 ];
 
-var myList = new Set();
 var byId = {};
 MOVIES.forEach(function(m){ byId[m.id]=m; });
 TOP10.forEach(function(m){ byId[m.id]={id:m.id,sec:"top10",title:m.title,genre:m.badge,date:m.year,dateShort:m.year,studio:"Top 10 of the Decade",director:m.director,cast:"",desc:m.desc,extra:m.note,v:(m.rank%6)+1}; });
@@ -1227,7 +1255,7 @@ function cardHTML(m){
     +"<span class='score'>"+esc(m.extra)+"</span>"
     +"<div class='card-foot'><button type='button' class='mini-btn' data-open='"+m.id+"'>Details</button>"
     +trailerLinkHTML(m,"mini-btn")
-    +"<button type='button' class='mini-btn add' data-add='"+m.id+"' aria-pressed='"+(myList.has(m.id)?"true":"false")+"'>"+(myList.has(m.id)?"✓ In My List":"+ My List")+"</button></div>"
+    +"</div>"
     +"<div class='card-foot'><button type='button' class='mini-btn' data-watch='"+m.id+"' aria-pressed='false'>Watched</button>"
     +"<button type='button' class='mini-btn' data-share='"+m.id+"'>Share</button></div>"
     +affCardHTML(m)
@@ -1520,9 +1548,9 @@ function render(){
     if(s.key==="upcoming"){
       html+="<section class='row' data-section='upcoming' data-homeblock><div class='row-head'><h2>December 18: <em>“Dunesday”</em></h2><p>Two of the year's biggest films, one day. Which do you see first?</p><span class='row-tag'>Dec 18, 2026</span></div>"
       +"<div class='spot-wrap'>"
-      +"<div class='spot-card'><div class='spot-art pv-2'><img class='photo' src='"+P('avengers-doomsday')+"' alt='Poster for Avengers: Doomsday — © Marvel Studios' loading='lazy' decoding='async' /><span class='p-genre' style='position:static;color:var(--gold-pale)'>Marvel Studios</span><h3>Avengers:<br>Doomsday</h3></div><div class='spot-body'><span class='meta-line credits-font' style='color:var(--gold);font-size:12px'>Directed by Anthony &amp; Joe Russo</span><p>Robert Downey Jr. returns — as Doctor Doom. The Avengers' biggest test, in IMAX.</p><div class='card-foot'><button type='button' class='mini-btn' data-open='avengers-doomsday'>Details</button><a class='mini-btn trailer-btn' href='https://www.youtube.com/watch?v=Wb8Tq_HD4E8' target='_blank' rel='noopener noreferrer'>▶ Trailer</a><button type='button' class='mini-btn add' data-add='avengers-doomsday' aria-pressed='false'>+ My List</button></div></div></div>"
+      +"<div class='spot-card'><div class='spot-art pv-2'><img class='photo' src='"+P('avengers-doomsday')+"' alt='Poster for Avengers: Doomsday — © Marvel Studios' loading='lazy' decoding='async' /><span class='p-genre' style='position:static;color:var(--gold-pale)'>Marvel Studios</span><h3>Avengers:<br>Doomsday</h3></div><div class='spot-body'><span class='meta-line credits-font' style='color:var(--gold);font-size:12px'>Directed by Anthony &amp; Joe Russo</span><p>Robert Downey Jr. returns — as Doctor Doom. The Avengers' biggest test, in IMAX.</p><div class='card-foot'><button type='button' class='mini-btn' data-open='avengers-doomsday'>Details</button><a class='mini-btn trailer-btn' href='https://www.youtube.com/watch?v=Wb8Tq_HD4E8' target='_blank' rel='noopener noreferrer'>▶ Trailer</a></div></div></div>"
       +"<span class='vs' aria-hidden='true'>VS</span>"
-      +"<div class='spot-card'><div class='spot-art pv-1'><img class='photo' src='"+P('dune-part-three')+"' alt='Poster for Dune: Part Three — © Warner Bros.' loading='lazy' decoding='async' /><span class='p-genre' style='position:static;color:var(--gold-pale)'>Warner Bros. · Denis Villeneuve</span><h3>Dune:<br>Part Three</h3></div><div class='spot-body'><span class='meta-line credits-font' style='color:var(--gold);font-size:12px'>Starring Timothée Chalamet · Zendaya</span><p>The Dune trilogy concludes with Dune Messiah — Paul Atreides faces the cost of his holy war.</p><div class='card-foot'><button type='button' class='mini-btn' data-open='dune-part-three'>Details</button><a class='mini-btn trailer-btn' href='https://www.youtube.com/watch?v=uJqaGLmZpGo' target='_blank' rel='noopener noreferrer'>▶ Trailer</a><button type='button' class='mini-btn add' data-add='dune-part-three' aria-pressed='false'>+ My List</button></div></div></div>"
+      +"<div class='spot-card'><div class='spot-art pv-1'><img class='photo' src='"+P('dune-part-three')+"' alt='Poster for Dune: Part Three — © Warner Bros.' loading='lazy' decoding='async' /><span class='p-genre' style='position:static;color:var(--gold-pale)'>Warner Bros. · Denis Villeneuve</span><h3>Dune:<br>Part Three</h3></div><div class='spot-body'><span class='meta-line credits-font' style='color:var(--gold);font-size:12px'>Starring Timothée Chalamet · Zendaya</span><p>The Dune trilogy concludes with Dune Messiah — Paul Atreides faces the cost of his holy war.</p><div class='card-foot'><button type='button' class='mini-btn' data-open='dune-part-three'>Details</button><a class='mini-btn trailer-btn' href='https://www.youtube.com/watch?v=uJqaGLmZpGo' target='_blank' rel='noopener noreferrer'>▶ Trailer</a></div></div></div>"
       +"</div></section>";
     }
   });
@@ -1544,15 +1572,6 @@ function render(){
   bindShopFilters();
   refreshWatchButtons();
 }
-function updateMyListUI(){
-  document.querySelector("#mylistCount b").textContent=myList.size;
-  document.querySelectorAll("[data-add]").forEach(function(b){
-    var on=myList.has(b.getAttribute("data-add"));
-    b.setAttribute("aria-pressed",on?"true":"false");
-    if(b.classList.contains("mini-btn")) b.textContent=on?"✓ In My List":"+ My List";
-    if(b.classList.contains("btn")) b.textContent=on?"✓ In My List":"+ My List";
-  });
-}
 var dlg=document.getElementById("movieDialog");
 var dlgMovie=null;
 function openMovie(id){
@@ -1569,8 +1588,6 @@ function openMovie(id){
   document.getElementById("dlgExtra").textContent=m.extra||"";
   var dt=document.getElementById("dlgTrailer"),tu=trailerURL(m);
   if(tu){ dt.href=tu; dt.textContent="▶ Watch Trailer"; dt.removeAttribute("aria-disabled"); } else { dt.removeAttribute("href"); dt.textContent="No trailer yet"; dt.setAttribute("aria-disabled","true"); }
-  var add=document.getElementById("dlgAdd");
-  add.textContent=myList.has(m.id)?"✓ In My List":"+ My List";
   refreshDlg(m);
   if(typeof dlg.showModal==="function") dlg.showModal(); else dlg.setAttribute("open","");
 }
@@ -1584,9 +1601,6 @@ function bindButtons(){
   document.querySelectorAll(".top-row[data-open]").forEach(function(r){
     r.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openMovie(r.getAttribute("data-open")); } });
   });
-  document.querySelectorAll("[data-add]").forEach(function(b){
-    b.addEventListener("click",function(e){ e.stopPropagation(); toggleAdd(b.getAttribute("data-add")); });
-  });
   document.querySelectorAll("[data-watch]").forEach(function(b){
     b.addEventListener("click",function(e){ e.stopPropagation(); toggleWatch(b.getAttribute("data-watch")); });
   });
@@ -1597,15 +1611,8 @@ function bindButtons(){
     b.addEventListener("click",function(e){ e.stopPropagation(); setNav(b.getAttribute("data-adnav")); });
   });
 }
-function toggleAdd(id){
-  var adding=!myList.has(id);
-  if(adding) myList.add(id); else myList.delete(id);
-  updateMyListUI();
-  if(dlgMovie && dlgMovie.id===id) document.getElementById("dlgAdd").textContent=myList.has(id)?"✓ In My List":"+ My List";
-}
 document.getElementById("dlgClose").addEventListener("click",function(){ dlg.close(); });
 dlg.addEventListener("click",function(e){ if(e.target===dlg) dlg.close(); });
-document.getElementById("dlgAdd").addEventListener("click",function(){ if(dlgMovie) toggleAdd(dlgMovie.id); });
 document.getElementById("dlgWatch").addEventListener("click",function(){ if(dlgMovie) toggleWatch(dlgMovie.id); });
 document.getElementById("dlgShare").addEventListener("click",function(){ if(dlgMovie) shareMovie(dlgMovie.id); });
 document.querySelectorAll("[data-drate]").forEach(function(b){
@@ -1706,7 +1713,7 @@ function tick(){
   document.getElementById("cdHours").textContent=h;
   document.getElementById("cdMins").textContent=m;
 }
-libLoad(); document.getElementById("dlgPhoto").src=P("avengers-doomsday"); render(); tick(); setInterval(tick,30000); updateMyListUI();
+libLoad(); document.getElementById("dlgPhoto").src=P("avengers-doomsday"); render(); tick(); setInterval(tick,30000);
 var backToTopBtn=document.getElementById("backToTop");
 function toggleBackToTop(){ backToTopBtn.classList.toggle("show", window.scrollY>600); }
 window.addEventListener("scroll",toggleBackToTop,{passive:true}); toggleBackToTop();
