@@ -706,6 +706,24 @@ footer a{color:#C7D2E8}
       <div class="video-wrap"><iframe src="https://www.youtube.com/embed/Wb8Tq_HD4E8?rel=0" title="Avengers: Doomsday &mdash; Final Trailer (official, Marvel Studios)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
       <p class="hero-trailer-note">Official final trailer &middot; Marvel Studios &middot; Opens Dec 18, 2026</p>
     </div>
+    <div class="tv-spots" id="tvSpots">
+      <p class="hero-trailer-label">&#9654; Doomsday TV Spots &mdash; watch them right here</p>
+      <div class="tv-spot-btns">
+        <button type="button" class="tv-spot-btn active" data-spot="et3ZVyCjaPQ" data-note="Official TV spot &middot; Marvel Studios &middot; &ldquo;Can You Fly?&rdquo; &mdash; 30 seconds">Can You Fly?</button>
+        <button type="button" class="tv-spot-btn" data-spot="iUmHyeNfcXo" data-note="Monday Night Football teaser &middot; Marvel Studios &middot; Dec 7, 2026">Monday Night Football teaser</button>
+        <button type="button" class="tv-spot-btn" data-spot="7rqMzGWJoz8" data-note="Japanese TV spot &middot; Marvel Japan &middot; Thor vs the Sentinels &middot; Dec 2, 2026">Thor vs Sentinels (Japan)</button>
+      </div>
+      <div class="video-wrap"><iframe id="tvSpotPlayer" src="https://www.youtube.com/embed/et3ZVyCjaPQ?rel=0" title="Avengers: Doomsday &mdash; TV Spot: Can You Fly? (official, Marvel Studios)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <p class="hero-trailer-note" id="tvSpotNote">Official TV spot &middot; Marvel Studios &middot; &ldquo;Can You Fly?&rdquo; &mdash; 30 seconds</p>
+    </div>
+    <style>
+    .tv-spots{max-width:760px;margin:22px 0 0}
+    .tv-spot-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+    .tv-spot-btn{font-family:Oswald,sans-serif;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#d4a017;color:#1a1a1a;border:1px solid #d4a017;padding:8px 14px;border-radius:6px;cursor:pointer}
+    .tv-spot-btn.active{background:#0A3527;color:#FFE9A8;border-color:#0A3527}
+    @media (max-width:700px){.tv-spots{max-width:100%}}
+    </style>
+    <script>try{document.querySelectorAll("#tvSpots .tv-spot-btn").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll("#tvSpots .tv-spot-btn").forEach(function(x){x.classList.remove("active")});b.classList.add("active");document.getElementById("tvSpotPlayer").src="https://www.youtube.com/embed/"+b.getAttribute("data-spot")+"?rel=0";document.getElementById("tvSpotNote").innerHTML=b.getAttribute("data-note");});});}catch(e){}</script>
     <div class="countdown" aria-label="Countdown to December 18, 2026">
       <div class="cd"><b id="cdDays">–</b><span>Days</span></div>
       <div class="cd"><b id="cdHours">–</b><span>Hours</span></div>
