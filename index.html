@@ -1838,5 +1838,16 @@ function toggleBackToTop(){ backToTopBtn.classList.toggle("show", window.scrollY
 window.addEventListener("scroll",toggleBackToTop,{passive:true}); toggleBackToTop();
 backToTopBtn.addEventListener("click",function(){ var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches; window.scrollTo({top:0,behavior:reduce?"auto":"smooth"}); });
 </script>
+
+<style>
+/* Wide horizontal text on phones (sean, Dec 16, 2026): one card per row, poster as wide banner, text full width */
+@media (max-width:700px){
+  .grid,.grid-wide{grid-template-columns:repeat(1,minmax(0,1fr)) !important;gap:16px}
+  .card{flex-direction:column !important}
+  .card .poster{width:100% !important;aspect-ratio:21/9 !important}
+  .card .card-body{width:100%}
+  .card .card-body p{max-width:none}
+}
+</style>
 </body>
 </html>
