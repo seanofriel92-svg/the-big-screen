@@ -1852,5 +1852,24 @@ backToTopBtn.addEventListener("click",function(){ var reduce=window.matchMedia("
   .card .card-body p{max-width:none}
 }
 </style>
+<style>
+/* Wide horizontal cards on desktop too (sean, Dec 17, 2026) — one per row, poster banner, wide text */
+@media (min-width:701px){
+  .grid,.grid-wide{grid-template-columns:repeat(1,minmax(0,1fr)) !important;gap:22px}
+  .card{flex-direction:column !important}
+  .card .poster{width:100% !important;aspect-ratio:21/9 !important}
+  .card .card-body{width:100%}
+  .card .card-body p{max-width:none}
+}
+</style>
+<style>
+/* Mostly gold buttons, red Trailer (sean, Dec 17, 2026) */
+.btn-gold{background:linear-gradient(180deg,#D7263D,#B3122A 55%,#7A0C1D) !important;color:#FFF3D6 !important;border-color:#5E0815 !important;box-shadow:0 6px 18px rgba(179,18,42,.35),inset 0 1px 0 rgba(255,255,255,.35) !important}
+.btn-ghost{background:linear-gradient(180deg,#F2C94C,#D9A62E 55%,#B8860B) !important;color:#7A0C0C !important;border-color:#8A6D1F !important;box-shadow:0 6px 18px rgba(184,134,11,.35),inset 0 1px 0 rgba(255,255,255,.5) !important}
+.btn-gold:hover,.btn-ghost:hover{filter:brightness(1.07)}
+.mini-btn,.aff-links a{background:linear-gradient(180deg,#F2C94C,#D9A62E 55%,#B8860B) !important;color:#7A0C0C !important;border-color:#8A6D1F !important}
+.mini-btn.trailer-btn,a.mini-btn.trailer-btn{background:linear-gradient(180deg,#D7263D,#B3122A 55%,#7A0C1D) !important;color:#FFF3D6 !important;border-color:#5E0815 !important}
+.mini-btn:hover{filter:brightness(1.07)}
+</style>
 </body>
 </html>
