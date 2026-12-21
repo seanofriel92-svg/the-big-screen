@@ -1426,10 +1426,10 @@ var STREAMING=[
 {id:"youtube-free",name:"YouTube Movies",initials:"YT",v:8,best:"Free movies where you already watch",genres:["action","comedy","family","classics"],tags:["Free with ads","No extra app","Official studio uploads"],desc:"YouTube's official Movies & TV section carries a rotating shelf of full movies that stream free with ads — real studio releases, no extra app or account upgrade needed.",url:"https://www.youtube.com"}
 ];
 /* ---------- Affiliate Buy / Rent links ----------
-   PLACEHOLDER affiliate IDs: swap each "YOUR_..." value for the real
-   affiliate tag/ID when the accounts are approved; links then pick the
-   IDs up automatically. No real affiliate IDs are used yet. */
-var AFFILIATE_IDS={amazon:"YOUR_AMAZON_ASSOCIATE_TAG",apple:"YOUR_APPLE_AFFILIATE_ID",google:"YOUR_GOOGLE_AFFILIATE_ID",fandango:"YOUR_FANDANGO_AFFILIATE_ID"};
+   Amazon Associates tag is REAL (blockbusterzo-20, approved Dec 20, 2026)
+   — never restore the placeholder. Apple/Google/Fandango values are
+   still "YOUR_..." placeholders until those accounts are approved. */
+var AFFILIATE_IDS={amazon:"blockbusterzo-20",apple:"YOUR_APPLE_AFFILIATE_ID",google:"YOUR_GOOGLE_AFFILIATE_ID",fandango:"YOUR_FANDANGO_AFFILIATE_ID"};
 function affParam(param,id){ return (id && id.indexOf("YOUR_")!==0) ? param+encodeURIComponent(id) : ""; }
 function affLinks(m){
   var q=encodeURIComponent(m.title);
@@ -1559,7 +1559,7 @@ function genreGroupsHTML(){
    those change daily at each store. Some outbound links are affiliate
    links; see the disclosure in the Shop section. ---------- */
 var SHOP_RETAILERS={
-  amazon:{name:"Amazon",blurb:"The biggest shelf of all — new releases, steelbooks, and fast delivery on just about everything.",search:function(q){return "https://www.amazon.com/s?k="+q;},home:"https://www.amazon.com/"},
+  amazon:{name:"Amazon",blurb:"The biggest shelf of all — new releases, steelbooks, and fast delivery on just about everything.",search:function(q){return "https://www.amazon.com/s?k="+q+affParam("&tag=",AFFILIATE_IDS.amazon);},home:"https://www.amazon.com/?tag=blockbusterzo-20"},
   walmart:{name:"Walmart",blurb:"Low prices on mainstream DVD, Blu-ray, and 4K, with easy store pickup.",search:function(q){return "https://www.walmart.com/search?q="+q;},home:"https://www.walmart.com/"},
   target:{name:"Target",blurb:"Exclusive editions and steelbooks you will not find at other big-box stores.",search:function(q){return "https://www.target.com/s?searchTerm="+q;},home:"https://www.target.com/"},
   bestbuy:{name:"Best Buy",blurb:"A go-to for 4K UHD and limited steelbook runs — the good ones sell out fast.",search:function(q){return "https://www.bestbuy.com/site/searchpage.jsp?st="+q;},home:"https://www.bestbuy.com/"},
