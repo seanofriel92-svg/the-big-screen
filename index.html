@@ -646,6 +646,13 @@ footer a{color:#C7D2E8}
 .cond-badge.new{color:#14532D !important}
 .cond-badge.used{color:#7C3A06 !important}
 </style>
+<style>
+.also-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.also-row .also-label{font-family:Oswald,Arial,sans-serif;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8A6D1F}
+.also-row button{font-family:Oswald,Arial,sans-serif;font-size:16px;font-weight:600;letter-spacing:.03em;padding:10px 20px;border-radius:999px;border:2px solid #8A6D1F;background:linear-gradient(180deg,#F3D27A,#D9A93B);color:#5C0A0A;cursor:pointer}
+.also-row button:hover{filter:brightness(1.06)}
+@media(max-width:700px){.also-row button{font-size:15px;padding:9px 14px}}
+</style>
 </head>
 <body>
 
@@ -799,6 +806,15 @@ footer a{color:#C7D2E8}
 
 <!-- ============ DOOMSDAY ORIGINALS ============ -->
 <div class="wrap">
+  <section class="row" id="browseMenu" style="padding-top:26px;padding-bottom:6px">
+    <div class="also-row">
+      <span class="also-label">Also on Blockbuster Zone</span>
+      <button type="button" data-nav="calendar">Release Calendar</button>
+      <button type="button" data-nav="top10">Top 10 — Past 10 Years</button>
+      <button type="button" data-nav="aboutblock">About Blockbuster Zone</button>
+    </div>
+  </section>
+
   <section class="row" id="doomsday-originals" data-section="originals" data-homeblock style="padding-top:30px">
     <div class="row-head">
       <h2>Doomsday <em>Originals</em></h2>
@@ -897,7 +913,7 @@ footer a{color:#C7D2E8}
 
 <!-- ============ LATEST MOVIE NEWS ============ -->
 <div class="wrap">
-  <section class="row" data-homeblock id="calendarSection">
+  <section class="row" data-homeblock data-section="calendar" id="calendarSection">
     <div class="row-head">
       <h2>Release <em>Calendar</em></h2>
       <p>Every date that matters between now and the end of 2027, in order. U.S. theatrical dates — studios do move them, so this is the plan as of December 8, 2026.</p>
@@ -930,7 +946,7 @@ footer a{color:#C7D2E8}
     </aside>
   </div>
 
-  <section class="row" data-homeblock>
+  <section class="row" data-homeblock data-section="aboutblock">
     <div class="about">
       <h2>About <span>Blockbuster Zone</span></h2>
       <p>Blockbuster Zone is owned and operated by <strong>Sean D. O'Friel</strong>. It is a movie hub in the same spirit as a streaming home page: what's playing right now, what's coming up next, and the films from the last ten years that are actually worth your time. No endless scroll of filler — just the releases, the dates, and the box office, kept straight.</p>
@@ -1756,6 +1772,7 @@ function openPage(key){
   document.getElementById("mainWrap").style.display="none";
   document.querySelectorAll("[data-homeblock]").forEach(function(s){ s.style.display="none"; });
   document.querySelectorAll(".ad-static").forEach(function(s){ s.style.display="none"; });
+  var bm=document.getElementById("browseMenu"); if(bm) bm.style.display="none";
   var hero=document.querySelector(".hero"); if(hero) hero.style.display="none";
   var fs=document.querySelector(".filmstrip"); if(fs) fs.style.display="none";
   window.scrollTo({top:0,behavior:"smooth"});
@@ -1782,11 +1799,21 @@ function setNav(key){
   document.querySelectorAll(".mainnav button").forEach(function(b){
     b.setAttribute("aria-pressed", b.getAttribute("data-nav")===key ? "true":"false");
   });
+  /* SHORT HOME (preview Dec 20, 2026): Home = Latest News + Doomsday hero + browse menu + Trichome ad.
+     Every other section shows only behind its own button. */
   document.querySelectorAll("[data-section]").forEach(function(s){
-    s.style.display=(key==="all"||s.getAttribute("data-section")===key)?"":"none";
+    var sec=s.getAttribute("data-section");
+    s.style.display=((key==="all"&&sec==="news")||sec===key)?"":"none";
   });
   document.querySelectorAll("[data-homeblock]").forEach(function(s){
     if(s.hasAttribute("data-section")) return;
+    s.style.display=(key==="all")?"":"none";
+  });
+  var bm=document.getElementById("browseMenu");
+  if(bm) bm.style.display=(key==="all")?"":"none";
+  if(heroEl) heroEl.style.display=(key==="all")?"":"none";
+  if(fsEl) fsEl.style.display=(key==="all")?"":"none";
+  document.querySelectorAll(".ad-static").forEach(function(s){
     s.style.display=(key==="all")?"":"none";
   });
   document.getElementById("searchInput").value="";
@@ -1805,7 +1832,7 @@ document.querySelectorAll("[data-scrollto]").forEach(function(b){
 function applySearch(q){
   q=q.trim().toLowerCase(); var any=false;
   document.querySelectorAll("[data-section]").forEach(function(sec){
-    if(sec.style.display==="none" && q) return;
+    /* short-home preview: search looks across all sections */
     var visible=0;
     sec.querySelectorAll("[data-title]").forEach(function(c){
       var hit=!q||c.getAttribute("data-title").indexOf(q)>-1;
@@ -1817,7 +1844,7 @@ function applySearch(q){
   var em=document.getElementById("emptyMsg");
   if(em) em.style.display=(q&&!any)?"block":"none";
   var cal=document.getElementById("calendarSection");
-  if(cal && q) cal.style.display="none"; else if(cal && document.querySelector('.mainnav button[data-nav="all"]').getAttribute("aria-pressed")==="true") cal.style.display="";
+  if(cal && q) cal.style.display="none";
 }
 document.getElementById("searchInput").addEventListener("input",function(e){ applySearch(e.target.value); });
 
@@ -1856,6 +1883,106 @@ backToTopBtn.addEventListener("click",function(){ var reduce=window.matchMedia("
 .mini-btn,.aff-links a{background:linear-gradient(180deg,#F2C94C,#D9A62E 55%,#B8860B) !important;color:#7A0C0C !important;border-color:#8A6D1F !important}
 .mini-btn.trailer-btn,a.mini-btn.trailer-btn{background:linear-gradient(180deg,#D7263D,#B3122A 55%,#7A0C1D) !important;color:#FFF3D6 !important;border-color:#5E0815 !important}
 .mini-btn:hover{filter:brightness(1.07)}
+</style>
+<script>setNav("all");</script>
+
+<style>
+/* PREVIEW v3 (sean, Dec 20, 2026): red, light blue and some black — not white, buttons changed too.
+   Light blue page #DCEBF5, deeper light-blue panels #C4DFF2, black #111111, red #C8102E, button light blue #A9D6F5. */
+body{background:#DCEBF5 !important;color:#14202B}
+::selection{background:#C8102E;color:#fff}
+a{color:#B3122A}
+.topbar{background:linear-gradient(180deg,#1c1c1c,#000) !important;border-bottom:2px solid #C8102E !important}
+.topbar a{color:#DCEBF5}
+.marquee-lights,.gold-rule{background-color:#000 !important;background-image:radial-gradient(circle at 7px 50%,#A9D6F5 0 2.6px,rgba(169,214,245,.35) 4.5px,rgba(169,214,245,0) 7px) !important}
+/* Category ticket buttons: black with light-blue text; selected = red with white text */
+.mainnav button{background:linear-gradient(180deg,#2b2b2b,#111 55%,#000) !important;color:#A9D6F5 !important;border:1px solid #000 !important;box-shadow:0 3px 10px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18) !important}
+.mainnav button::before,.mainnav button::after{border-left-color:rgba(169,214,245,.55) !important}
+.mainnav button:hover{background:linear-gradient(180deg,#3d3d3d,#1c1c1c 55%,#111) !important;color:#DCEBF5 !important;border-color:#C8102E !important}
+.mainnav button[aria-pressed="true"]{background:linear-gradient(180deg,#E01B3C,#C8102E 55%,#8F0B21) !important;color:#fff !important;border-color:#6E0818 !important;box-shadow:0 0 0 2px rgba(200,16,46,.45),0 4px 14px rgba(200,16,46,.4) !important}
+.mainnav button[aria-pressed="true"]::before,.mainnav button[aria-pressed="true"]::after{border-left-color:rgba(255,255,255,.7) !important}
+/* Panels and cards: deeper light blue, dark text */
+.card,.trailer-card,.stream-card,.shop-card,.retail-card,.top-row,.spot-card,.free-row,.genre-card,.page-card,.calendar,.legal-table{background:#C4DFF2 !important;border:1px solid #8FBBDC !important;box-shadow:0 8px 22px rgba(20,50,80,.16) !important}
+.news-item{background:#C4DFF2 !important;border:1px solid #8FBBDC !important;border-left:5px solid #C8102E !important}
+.news-item h3 a{color:#111 !important}
+.news-item h3 a:hover{color:#B3122A !important}
+.news-item p{color:#24384A !important}
+.news-meta{color:#B3122A !important}
+.orig-card{background:#111 !important;border:1px solid #000 !important;border-top:3px solid #C8102E !important}
+.orig-card .orig-kicker{color:#A9D6F5 !important}
+.orig-card a{color:#A9D6F5 !important}
+.about{background:#111 !important;border:1px solid #000 !important;box-shadow:none !important}
+.row-head h2,.card-title,.top-row h3,.free-row h3,.stream-card h3,.stream-subhead,.shop-guide-head,.genre-card h3,.shop-body h3,.spot-card h3,.page-card h2,.calendar .cal-title{color:#111 !important}
+.row-head h2 em,.stream-subhead em,.shop-guide-head em,.page-card h2 span,.page-card h3{color:#B3122A !important}
+.row-head p,.card-body p,.top-row p,.free-row p,.spot-card .spot-body p,.stream-note,.stream-subnote,.shop-intro,.shop-guide-sub,.shop-note,.retail-card p,.genre-card p,.page-card p,.page-card li,.calendar td,.legal-table td{color:#24384A !important}
+.calendar td:first-child{color:#B3122A !important}
+.card-body .meta-line,.top-row .t-meta,.free-row .t-meta,.stream-best,.shop-group-label,.shop-count,.card .aff-cap,.shop-guide-group,.also-row .also-label{color:#B3122A !important}
+.genre-links a,.genre-links a:hover{color:#111 !important}
+.row-head .row-tag{background:#C8102E !important;color:#fff !important;border-color:#8F0B21 !important}
+/* Buttons: Trailer/primary red, Details/ghost black, other actions light blue with dark text */
+.btn-gold{background:linear-gradient(180deg,#E01B3C,#C8102E 55%,#8F0B21) !important;color:#fff !important;border-color:#6E0818 !important;box-shadow:0 6px 18px rgba(200,16,46,.35) !important}
+.btn-ghost{background:linear-gradient(180deg,#2b2b2b,#111 55%,#000) !important;color:#A9D6F5 !important;border-color:#000 !important;box-shadow:0 6px 18px rgba(0,0,0,.3) !important}
+.mini-btn,.aff-links a{background:linear-gradient(180deg,#C4E4F8,#A9D6F5 55%,#8FC3EA) !important;color:#0B2239 !important;border-color:#5B93B8 !important;box-shadow:0 4px 12px rgba(60,120,170,.3) !important}
+.mini-btn.trailer-btn,a.mini-btn.trailer-btn{background:linear-gradient(180deg,#E01B3C,#C8102E 55%,#8F0B21) !important;color:#fff !important;border-color:#6E0818 !important}
+.mini-btn[data-open],.mini-btn.details-btn{background:linear-gradient(180deg,#2b2b2b,#111 55%,#000) !important;color:#A9D6F5 !important;border-color:#000 !important}
+.tv-spot-btn{background:#A9D6F5 !important;color:#0B2239 !important;border-color:#5B93B8 !important}
+.tv-spot-btn.active{background:#C8102E !important;color:#fff !important;border-color:#8F0B21 !important}
+.also-row button{background:linear-gradient(180deg,#2b2b2b,#111 55%,#000) !important;color:#A9D6F5 !important;border-color:#000 !important}
+.also-row button:hover{border-color:#C8102E !important;filter:brightness(1.15)}
+.chip{border-color:#5B93B8 !important;background:#111 !important;color:#DCEBF5 !important}
+.chip.gold{background:#A9D6F5 !important;border-color:#5B93B8 !important;color:#0B2239 !important}
+.chip.blue{background:#C8102E !important;border-color:#8F0B21 !important;color:#fff !important}
+/* Hero / Now Playing: black stays, gold/green accents become light blue and red */
+.hero h1 .goldline{color:#A9D6F5 !important}
+.cd{border-color:#C8102E !important;box-shadow:inset 0 0 0 3px rgba(0,0,0,.55),0 0 22px rgba(200,16,46,.35) !important}
+.cd b{color:#A9D6F5 !important}
+.cd-label{color:#DCEBF5 !important}
+/* Ads and footer */
+.ad-trichome{background:linear-gradient(135deg,#1c1c1c,#000 60%) !important;border:1px dashed #A9D6F5 !important;color:#DCEBF5 !important}
+.ad-trichome .ad-label{background:#C8102E !important;color:#fff !important}
+.ad-trichome .ad-house-text strong{color:#fff !important}
+.ad-trichome .ad-house-text strong span{color:#A9D6F5 !important}
+.ad-trichome .ad-house-text p{color:#DCEBF5 !important}
+.ad-trichome .ad-house-text p b{color:#fff !important}
+.ad-sprout{background:radial-gradient(circle at 38% 32%,#EAF6FF,#A9D6F5 78%) !important;border-color:#DCEBF5 !important}
+.ad-cta-tz{background:linear-gradient(180deg,#E01B3C,#C8102E 55%,#8F0B21) !important;border-color:#6E0818 !important;color:#fff !important}
+.ad-house .ad-badge{border-color:#A9D6F5 !important}
+.ad-house-text strong span{color:#A9D6F5 !important}
+footer{border-top:2px solid #C8102E !important;background:#000 !important}
+.footer-in .f-zone{color:#A9D6F5 !important}
+.footer-in .f-badge{border-color:#A9D6F5 !important}
+.searchbox{background:#111 !important;border-color:#000 !important}
+.searchbox input{color:#DCEBF5 !important}
+.row-head{border-bottom-color:#C8102E !important}
+</style>
+<style>
+/* Dec 20 v4: easier-to-read headlines — Oswald semibold instead of Anton, normal spacing, largest sizes stepped down. Body Barlow unchanged. */
+h1,h2,h3,.title-font,.wordmark,.screen-title,.hero h1,.row-head h2,.news-item h3,.card-title,.poster h3,.page-card h2,.about h2,.spot-card h3,.modal-art h3,.stream-card h3,.genre-card h3,.free-row h3,.top-row h3,.shop-guide-head,.stream-subhead,.ad-house-text strong,.ad-infeed strong,.footer-in .f-brand,.cd b,.top-num,.free-num,.vs,.stream-badge{font-family:"Oswald",Arial,sans-serif !important;font-weight:600 !important;letter-spacing:0 !important}
+.hero h1{font-size:clamp(40px,7vw,84px) !important;line-height:1.05 !important}
+.row-head h2{font-size:clamp(26px,3.4vw,38px) !important;line-height:1.1 !important}
+.news-item h3{font-size:clamp(18px,2.2vw,21px) !important;line-height:1.3 !important}
+.poster h3{font-size:clamp(20px,1.9vw,25px) !important;line-height:1.15 !important}
+.card-title{font-size:19px !important;line-height:1.25 !important}
+.page-card h2{font-size:clamp(24px,3.4vw,34px) !important;line-height:1.15 !important}
+.about h2{font-size:clamp(23px,3vw,32px) !important;line-height:1.15 !important}
+.spot-card h3,.modal-art h3{font-size:clamp(28px,4vw,44px) !important;line-height:1.1 !important}
+.stream-card h3{font-size:21px !important;line-height:1.2 !important}
+.top-num{font-size:40px !important}
+.free-num{font-size:clamp(34px,4.2vw,48px) !important}
+.cd b{font-size:28px !important}
+.wordmark{font-size:clamp(22px,3vw,34px) !important}
+</style>
+<style>
+/* Dec 20 v5 (sean): buttons blue, not black. Strong blue gradient, white text.
+   Selected category + Trailer stay red; masthead/hero/footer stay black. */
+.mainnav button{background:linear-gradient(180deg,#2A84CC,#1D6FB8 55%,#124E82) !important;color:#fff !important;border:1px solid #0D3A61 !important;box-shadow:0 3px 10px rgba(18,78,130,.4),inset 0 1px 0 rgba(255,255,255,.35) !important}
+.mainnav button::before,.mainnav button::after{border-left-color:rgba(255,255,255,.6) !important}
+.mainnav button:hover{background:linear-gradient(180deg,#3A94DC,#2378C4 55%,#17598F) !important;color:#fff !important;border-color:#C8102E !important}
+.mainnav button[aria-pressed="true"]{background:linear-gradient(180deg,#E01B3C,#C8102E 55%,#8F0B21) !important;color:#fff !important;border-color:#6E0818 !important}
+.btn-ghost{background:linear-gradient(180deg,#2A84CC,#1D6FB8 55%,#124E82) !important;color:#fff !important;border-color:#0D3A61 !important;box-shadow:0 6px 18px rgba(18,78,130,.35) !important}
+.mini-btn[data-open],.mini-btn.details-btn{background:linear-gradient(180deg,#2A84CC,#1D6FB8 55%,#124E82) !important;color:#fff !important;border-color:#0D3A61 !important}
+.also-row button{background:linear-gradient(180deg,#2A84CC,#1D6FB8 55%,#124E82) !important;color:#fff !important;border-color:#0D3A61 !important}
+.chip{background:#1D6FB8 !important;border-color:#0D3A61 !important;color:#fff !important}
 </style>
 </body>
 </html>
