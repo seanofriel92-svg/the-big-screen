@@ -1870,7 +1870,7 @@ backToTopBtn.addEventListener("click",function(){ var reduce=window.matchMedia("
 
 <style>
 /* PREVIEW v3 (sean, Dec 20, 2026): red, light blue and some black — not white, buttons changed too.
-   Light blue page #DCEBF5, deeper light-blue panels #8FBCE3, black #111111, red #C8102E, button light blue #A9D6F5. */
+   Light blue page #DCEBF5, deeper light-blue panels #2F6FA8, black #111111, red #C8102E, button light blue #A9D6F5. */
 body{background:#DCEBF5 !important;color:#14202B}
 ::selection{background:#C8102E;color:#fff}
 a{color:#B3122A}
@@ -1884,8 +1884,8 @@ a{color:#B3122A}
 .mainnav button[aria-pressed="true"]{background:linear-gradient(180deg,#E01B3C,#C8102E 55%,#8F0B21) !important;color:#fff !important;border-color:#6E0818 !important;box-shadow:0 0 0 2px rgba(200,16,46,.45),0 4px 14px rgba(200,16,46,.4) !important}
 .mainnav button[aria-pressed="true"]::before,.mainnav button[aria-pressed="true"]::after{border-left-color:rgba(255,255,255,.7) !important}
 /* Panels and cards: deeper light blue, dark text */
-.card,.trailer-card,.stream-card,.shop-card,.retail-card,.top-row,.spot-card,.free-row,.genre-card,.page-card,.calendar,.legal-table{background:#8FBCE3 !important;border:1px solid #5F93BC !important;box-shadow:0 8px 22px rgba(20,50,80,.16) !important}
-.news-item{background:#8FBCE3 !important;border:1px solid #5F93BC !important;border-left:5px solid #C8102E !important}
+.card,.trailer-card,.stream-card,.shop-card,.retail-card,.top-row,.spot-card,.free-row,.genre-card,.page-card,.calendar,.legal-table{background:#2F6FA8 !important;border:1px solid #1F4E79 !important;box-shadow:0 8px 22px rgba(20,50,80,.16) !important}
+.news-item{background:#2F6FA8 !important;border:1px solid #1F4E79 !important;border-left:5px solid #C8102E !important}
 .news-item h3 a{color:#111 !important}
 .news-item h3 a:hover{color:#B3122A !important}
 .news-item p{color:#24384A !important}
@@ -1972,5 +1972,14 @@ h1,h2,h3,.title-font,.wordmark,.screen-title,.hero h1,.row-head h2,.news-item h3
 .to-top:hover{background:linear-gradient(180deg,#F02A4B,#B8102E) !important;border-color:#FFD766 !important;color:#FFE9A8 !important}
 .to-top:focus-visible{outline:2px solid #FFD766 !important;outline-offset:2px}
 </style>
-</body>
+<style>/* Preview v4 Dec 23: boxes darker still #2F6FA8, bg #DCEBF5 unchanged, white text on boxes */
+.card,.trailer-card,.stream-card,.shop-card,.retail-card,.top-row,.spot-card,.free-row,.genre-card,.page-card,.calendar,.legal-table,.news-item{color:#F4F9FF !important}
+.news-item h3 a{color:#FFFFFF !important}
+.news-item h3 a:hover{color:#FFD766 !important}
+.news-item p,.card-body p,.top-row p,.free-row p,.spot-card .spot-body p,.stream-note,.stream-subnote,.shop-intro,.shop-guide-sub,.shop-note,.retail-card p,.genre-card p,.page-card p,.page-card li,.calendar td,.legal-table td{color:#E3EEF8 !important}
+.news-meta,.calendar td:first-child,.card-body .meta-line,.top-row .t-meta,.free-row .t-meta,.stream-best,.shop-group-label,.shop-count,.card .aff-cap,.shop-guide-group{color:#FFD766 !important}
+.card-title,.top-row h3,.free-row h3,.stream-card h3,.stream-subhead,.shop-guide-head,.genre-card h3,.shop-body h3,.spot-card h3,.page-card h2,.calendar .cal-title{color:#FFFFFF !important}
+.stream-subhead em,.shop-guide-head em,.page-card h2 span,.page-card h3{color:#FFD766 !important}
+.genre-links a,.genre-links a:hover{color:#FFFFFF !important}
+</style></body>
 </html>
