@@ -2026,5 +2026,32 @@ body{background:#F6E7C1 !important}
 /* Preview Dec 27 2026: source website names red (date stays gold) */
 .news-meta .news-source{color:#FF6B6B !important;font-weight:800}
 </style>
-</body>
+<style id="clean-url-dec27">/* LIVE Dec 28, 2026 (sean approved): clean URL routing only - no copy button */</style><script id="clean-url-dec27-js">
+(function(){
+ var BASE='https://blockbusterzone.com/';
+ var ROUTES={'home':'all','latest-news':'news','now-showing':'now','upcoming':'upcoming','coming-soon-2027':'soon','originals':'originals','top-10-all-time':'top10alltime','trailers':'trailers','stream-free':'freestream','shop-discs':'shop','release-calendar':'calendar','top-10-past-10-years':'top10','about':'aboutblock'};
+ var SLUGS={}; Object.keys(ROUTES).forEach(function(s){SLUGS[ROUTES[s]]=s;});
+ var PAGES=['privacy','terms','about-us','contact','advertise','adsense'];
+ var applying=false;
+ function setHash(slug){ var p=(slug==='home'?'/':'/'+slug+'/'); if(location.pathname!==p){try{history.pushState(null,'',p);}catch(e){}} }
+ function applyRoute(){
+   var slug=(location.pathname||'/').replace(/^\/+|\/+$/g,'').toLowerCase(); if(!slug&&location.hash){slug=location.hash.replace(/^#/,'').toLowerCase(); if(slug)try{history.replaceState(null,'','/'+slug+'/');}catch(e){}} if(!slug)return;
+   applying=true;
+   if(ROUTES[slug]) setNav(ROUTES[slug]);
+   else if(PAGES.indexOf(slug)>-1) openPage(slug==='about-us'?'about':slug);
+   applying=false;
+ }
+ document.querySelectorAll('[data-nav]').forEach(function(b){
+   b.addEventListener('click',function(){var s=SLUGS[b.getAttribute('data-nav')]; if(s)setHash(s);});
+ });
+ document.querySelectorAll('[data-page]').forEach(function(b){
+   b.addEventListener('click',function(){var p=b.getAttribute('data-page'); setHash(p==='about'?'about-us':p);});
+ });
+ document.querySelectorAll('[data-close-page]').forEach(function(b){
+   b.addEventListener('click',function(){setHash('home');});
+ });
+ window.addEventListener('popstate',applyRoute); window.addEventListener('hashchange',function(){if(!applying)applyRoute();});
+ applyRoute();
+})();
+</script></body>
 </html>
